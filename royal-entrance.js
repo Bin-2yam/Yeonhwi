@@ -37,7 +37,7 @@ function finish(){
  host.remove();
  window.removeEventListener("resize",resize);
  window.removeEventListener("hashchange",onHash);
- if(!location.hash||location.hash==="#intro")document.getElementById("royalEnter")?.focus({preventScroll:true});
+ if(!location.hash||location.hash==="#intro"||location.hash==="#home")document.querySelector(".hero-copy .primary")?.focus({preventScroll:true});
 }
 function enter(immediate=false){
  if(phase!=="closed")return;
@@ -62,7 +62,7 @@ function enter(immediate=false){
  timers.push(setTimeout(()=>root.classList.add("royal-entry-title-in"),6400));
  timers.push(setTimeout(finish,8000));
 }
-function onHash(){if(location.hash&&location.hash!=="#intro")finish();}
+function onHash(){if(location.hash&&location.hash!=="#intro"&&location.hash!=="#home")finish();}
 sound.addEventListener("click",()=>{
  if(started&&enabled){enabled=false;setMusic(false);if(fx)fx.pause();}
  else{enabled=true;started=true;if(ost&&phase==="closed")ost.volume=targetVolume();setMusic(true);}

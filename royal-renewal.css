@@ -1,0 +1,283 @@
+/* 2026 renewal: original royal court design, unified night/ink palette. */
+:root{--royal-ink:#0b1218;--royal-black:#081016;--royal-jade:#182b2c;--royal-gold:#d5b77d;--royal-text:#f4ebdf;--royal-muted:#c0c6c4;--royal-header:64px}
+html{scroll-padding-top:calc(var(--royal-header) + 10px)}
+body{background:var(--royal-ink)}
+body .royal-mast,body[data-scene]:not(.cinematic-page) .royal-mast,body.cinematic-page .royal-mast{display:flex;position:fixed;inset:0 0 auto;height:var(--royal-header);padding:0 clamp(20px,4vw,70px);z-index:7;background:rgba(8,16,22,.84);backdrop-filter:blur(16px);color:var(--royal-text);border:0;border-bottom:1px solid #d5b77d32;box-shadow:none}
+.royal-mast .brand{color:#f5e9d3;font-family:var(--serif);font-size:20px;font-weight:600;gap:10px;white-space:nowrap}
+.royal-mast .brand .sigil{font:600 19px/1 var(--serif);letter-spacing:-.18em;color:#f5d9b0;background:#7a282b;border:1px solid #d5b77d;outline:1px solid #d5b77577;outline-offset:2px;width:39px;height:34px;padding:0 4px 0 0;transform:rotate(-3deg)}
+.royal-mast .brand small{color:#c1ad89;font:12px/1.2 var(--sans);letter-spacing:.06em;margin-top:4px}
+.royal-mast nav{gap:clamp(17px,2.7vw,40px);color:#ded7cd;font-size:15px}
+.royal-mast nav a{padding:8px 0;white-space:nowrap}
+.royal-mast nav a.active,.royal-mast nav a:hover{color:#ffe5ab;border-bottom:1px solid #c9aa70}
+.royal-nav-actions{display:flex;align-items:center;gap:16px;color:#e8ddc6}
+.royal-mast .share{font-size:13px;border:none;padding:8px 0;color:#d8c4a5}
+.royal-menu-button{display:flex;gap:9px;align-items:center;color:#eadcc2;background:none;border:0;padding:12px 0;white-space:nowrap;font-size:14px}
+.royal-menu-button i{display:block;width:20px;height:13px;border-top:1px solid #d9b981;border-bottom:1px solid #d9b981;position:relative}
+.royal-menu-button i:after{content:"";position:absolute;left:5px;right:0;top:5px;border-top:1px solid #d9b981}
+body:not(.cinematic-page) main{padding-top:var(--royal-header)}
+.royal-drawer,.royal-person-dialog{background:#142025;color:#f0e7d6;border:1px solid #ae92655e;box-shadow:0 24px 90px #0009;padding:0;border-radius:0}
+.royal-drawer{width:min(760px,94vw);max-height:88svh;overflow:auto}
+.royal-drawer::backdrop,.royal-person-dialog::backdrop{background:#070b10c9;backdrop-filter:blur(11px)}
+.royal-dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:18px 25px;border-bottom:1px solid #cdb37d3a;background:#101b20}
+.royal-dialog-head h2{font:500 23px/1.5 var(--serif);margin:0;color:#f2e2c3}
+.royal-dialog-head button{font-size:28px;background:none;border:0;color:#f0d4a3;line-height:1;padding:8px}
+.royal-drawer-content{padding:20px 30px 35px}
+.royal-drawer-content nav{display:grid;grid-template-columns:1fr 1fr;gap:42px}
+.royal-drawer-content h3{font:600 20px var(--serif);color:#d6b77d;margin:18px 0 8px}
+.royal-drawer-content a{display:block;border-bottom:1px solid #d6b77827;padding:9px 0;color:#ebe0d0;font-size:16px}
+.royal-drawer-content a:hover{color:#fbe0a7;background:#ffffff08}
+.cinematic-root{background:#0b1218;color:#f5ebdb}
+.cinematic-hero{min-height:100svh;display:grid;place-items:center;background:#0b1218}
+.cinematic-art{background:none;animation:none;transform:none;overflow:hidden}
+.court-view{position:absolute;inset:0;background-position:center;background-size:cover;opacity:0;transition:opacity 1s ease;transform:scale(1.025);will-change:opacity}
+.court-winter{background-image:url('assets/cinematic-palace.webp');background-position:center 55%}
+.court-spring{background-image:url('assets/scene-0.webp')}
+.court-dusk{background-image:url('assets/scene-19.webp')}
+[data-court-scene="winter"] .court-winter,[data-court-scene="spring"] .court-spring,[data-court-scene="dusk"] .court-dusk{opacity:1}
+.cinematic-shade{background:linear-gradient(0deg,#0b1218 0%,#0b121866 22%,transparent 54%,#0b12184a 90%,#0b1218b3),radial-gradient(ellipse at 42% 44%,#09121c7a,transparent 73%),linear-gradient(90deg,#0a162157,transparent 73%)}
+.cinematic-hero:not([data-court-scene="winter"]) #snowCanvas{visibility:hidden}
+.cinematic-title{width:100%;max-width:none;text-align:center;padding:120px 20px 150px;display:flex;flex-direction:column;align-items:center;text-shadow:0 3px 30px #000b;animation:title-in 1.2s cubic-bezier(.2,.8,.2,1) both}
+.title-seal{display:grid;place-items:center;color:#f8e5c0;background:#742d31db;border:1px solid #e2bf88;outline:1px solid #e2bf8866;outline-offset:5px;width:46px;height:49px;font:600 19px/.94 var(--serif);margin:0 auto 30px;box-shadow:0 5px 25px #0005;transform:rotate(-4deg)}
+.cinematic-title h1{font:500 clamp(76px,12vw,176px)/1.1 var(--serif);letter-spacing:.13em;margin-left:.13em;color:#fff7e6;filter:none}
+.cinematic-title h1 span{filter:drop-shadow(0 3px 14px #071015a6)}
+.cinematic-title h1 em{font:normal 500 clamp(24px,3vw,39px)/1.3 var(--serif);letter-spacing:.5em;margin:9px 0 0 .5em;color:#f6ebd4}
+.cinematic-rule{width:min(190px,36vw);margin:22px auto 20px;background:linear-gradient(90deg,transparent,#d7b779,transparent);position:relative}
+.cinematic-rule:after{content:"";width:6px;height:6px;border:1px solid #e1c894;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(45deg);background:#c6a86e}
+.cinematic-tagline{font:500 clamp(18px,2.2vw,25px)/1.8 var(--serif);color:#f1e4d0;text-shadow:0 2px 14px #000;margin:0 0 22px}
+.cinematic-actions{justify-content:center;gap:23px}
+.royal-enter{display:inline-flex;align-items:center;justify-content:center;background:#e9d3a4;color:#1a2829;border:1px solid #f9ddb0;padding:12px 29px;min-height:49px;font-weight:600;letter-spacing:.04em;box-shadow:0 0 24px #d9b77838}
+.royal-enter:hover{background:#fff1ce;box-shadow:0 0 35px #e6c89175}
+.royal-text-link{border:0;border-bottom:1px solid #e4c998;background:none;color:#fff0d3;padding:9px 0;text-shadow:0 2px 10px #000}
+.cinematic-bottom{left:5%;right:5%;bottom:32px;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.cinematic-motion{justify-self:end;transform:none;background:#0c1a2588;border-color:#e0c49263;font-size:13px}
+.court-selector{display:grid;gap:7px;justify-items:start}
+.court-selector>span{font:500 15px var(--serif);color:#f2e4cb;text-shadow:0 2px 10px #000}
+.court-selector>div{display:flex;gap:4px;padding:4px;border:1px solid #d6b7784a;background:#0b151eb8;backdrop-filter:blur(10px)}
+.court-selector button{border:1px solid transparent;background:transparent;color:#d7cbb6;padding:5px 13px;font-size:14px}
+.court-selector button[aria-pressed="true"]{background:#ead3a3;color:#0c181e;border-color:#ead3a3;font-weight:600}
+.scroll-invite{color:#f5e4bf}
+.royal-rail{position:fixed;top:50%;right:20px;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:0;padding:5px 0 5px 17px;border-left:1px solid #c3a57875;background:linear-gradient(90deg,#081016ba,transparent);backdrop-filter:blur(4px)}
+.royal-rail button{height:38px;position:relative;border:0;background:transparent;color:#d4c5ad;text-align:left;padding:2px 8px 2px 0;font-size:13px;white-space:nowrap}
+.royal-rail button:before{content:"";position:absolute;left:-21px;top:50%;margin-top:-4px;width:7px;height:7px;background:#233034;border:1px solid #aa9468;transform:rotate(45deg)}
+.royal-rail button[aria-current="location"]{color:#ffe3a8;font-weight:700}
+.royal-rail button[aria-current="location"]:before{background:#f9dba0;box-shadow:0 0 14px #f6d693}
+#cinema-world,#cinema-houses,#cinema-palace,#cinema-works{border:0;background:#0b1218}
+#cinema-world:before,#cinema-palace:before{display:none}
+#cinema-world{min-height:auto;max-width:none;padding:clamp(75px,10vw,150px) 10%;gap:7%;grid-template-columns:.95fr 1.05fr}
+#cinema-world .scene-scenery,#cinema-houses .scene-scenery,#cinema-works .scene-scenery,#cinema-palace .scene-scenery{opacity:.12;filter:blur(2px)}
+#cinema-world .cinema-kicker,.cinema-kicker,#cinema-houses .cinema-kicker,#cinema-works .cinema-kicker,#cinema-palace .cinema-kicker{color:var(--royal-gold);font-size:13px;font-weight:500}
+#cinema-world .cinema-world-text>p:not(.cinema-kicker){color:#cfd1ca;font-size:17px;line-height:1.95}
+.cinema-world h2,.cinema-section-head h2,.atlas-intro h2{font-weight:500;letter-spacing:-.06em;font-size:clamp(39px,5vw,74px)}
+#cinema-world .cinema-world-art{border:0;background:none;padding:0;box-shadow:none}
+.cinema-world-art .cinema-tile{aspect-ratio:4/3;box-shadow:0 24px 70px #0005;mask-image:linear-gradient(0deg,#0003,#000 15%,#000 95%,#000a)}
+.cinema-image-caption{padding:10px 0;color:#b7a37c;letter-spacing:.08em}
+#cinema-world .cinema-paper-btn,#cinema-palace .cinema-paper-btn,.cinematic-main-btn,.cinematic-sub-btn,.cinema-paper-btn{background:transparent;color:#ead6ad;border:1px solid #a98f61;box-shadow:none;font-weight:500}
+:is(#intro) .cinematic-main-btn:hover,#intro .cinematic-sub-btn:hover,#cinema-world .cinema-paper-btn:hover,#cinema-palace .cinema-paper-btn:hover{background:#ebd5a6;color:#102027}
+.royal-index{max-width:1300px;margin:0 auto;padding:40px 6% 100px;position:relative}
+.royal-index-heading{text-align:center;margin:0 0 28px}
+.royal-index-heading h2{font:500 33px var(--serif);color:#f6ead7;margin:0 0 8px}
+.royal-index-heading p{margin:0;color:#bcc1bf;font-size:16px}
+.royal-index-links{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-block:1px solid #c1a77348}
+.royal-index-links a{padding:23px 10px;text-align:center;display:grid;justify-items:center;gap:6px;transition:background .2s,color .2s;border-right:1px solid #c1a77330}
+.royal-index-links a:last-child{border-right:0}
+.royal-index-links a:hover{background:#15282a;color:#ffe4ad}
+.royal-index-links b{font:500 36px/1.2 var(--serif);color:#d5b77d;margin-bottom:6px}
+.royal-index-links span{font-size:16px;color:#f6ead7;white-space:nowrap}
+.royal-index-links small{font-size:13px;color:#bdbcb1;white-space:nowrap}
+#cinema-works{padding:90px 8% 110px;background:radial-gradient(ellipse at 50% 15%,#203134,#0d161c 70%)}
+#cinema-works .cinema-section-head{text-align:center;margin-bottom:45px}
+#cinema-works .cinema-featured{display:block;isolation:isolate;position:relative;min-height:clamp(450px,52vw,680px);border:0;background:#101d24;overflow:hidden;margin:0 0 28px}
+#cinema-works .cinema-featured:hover{box-shadow:0 0 0 1px #cfb47f}
+#cinema-works .cinema-featured-image{position:absolute;inset:0;z-index:-2;background-position:center;background-size:cover;margin:0}
+#cinema-works .cinema-featured-image.has-queen-motion{background:#121a22!important}
+#cinema-works .cinema-featured-image.has-queen-motion:before{content:"";position:absolute;inset:-30px;z-index:-2;background:url('assets/queen-motion-poster.webp') center 35%/cover;filter:blur(26px) brightness(.68);transform:scale(1.08)}
+#cinema-works .cinema-featured-image.has-queen-motion .queen-motion-poster{inset:0 0 0 38%;z-index:0;background:none;mask-image:linear-gradient(90deg,transparent,#000 15%,#000 83%,transparent)}
+#cinema-works .cinema-featured-image.has-queen-motion video{object-fit:contain;object-position:center}
+#cinema-works .cinema-featured:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#080f17ef 0%,#0a141bc7 26%,#0a111c27 62%,#0b131b12),linear-gradient(0deg,#081018ba,transparent 36%)}
+#cinema-works .cinema-featured-content{padding:clamp(35px,7vw,100px) 8%;min-height:inherit;display:flex;flex-direction:column;justify-content:center;align-items:start;max-width:62%;text-shadow:0 2px 20px #000b}
+#cinema-works .cinema-featured-content h3{font-size:clamp(37px,5.5vw,80px);font-weight:500;line-height:1.19;color:#fff0d8}
+#cinema-works .cinema-featured-content p:not(.cinema-kicker){font-size:clamp(17px,2.2vw,25px);color:#f0e0c9}
+#cinema-works .academy-featured .cinema-featured-image{background-image:radial-gradient(ellipse at 55% 35%,#4b5a46,#162b27 75%)!important;background-position:center!important}
+#cinema-works .cinema-section-actions{justify-content:center}
+.cinema-atlas{padding:clamp(85px,11vw,160px) 10%;border:0;background:#0c1b21}
+.cinema-atlas:before,.cinema-atlas:after{opacity:.72}
+.atlas-preview{border:0;background:#0b1924bb;padding:0;box-shadow:0 20px 80px #0007}
+.atlas-preview img{max-height:65vh}.atlas-preview span{color:#cfc4ad}
+#cinema-houses,#cinema-palace{padding:clamp(85px,10vw,130px) 10%;background:radial-gradient(ellipse at 50% 15%,#202f2b,#0a1318 75%);min-height:0}
+#cinema-houses .cinema-section-head,#cinema-palace .cinema-section-head{text-align:center}
+#cinema-houses .cinema-house{border:1px solid #b59d664d;background:#172626a0;box-shadow:none}
+#cinema-houses .cinema-house-text h3{color:#f4e7ce}
+#cinema-houses .cinema-section-actions,#cinema-palace .cinema-section-actions{justify-content:center}
+#cinema-palace{background:#0c171f}
+#cinema-palace .cinema-place{position:relative;isolation:isolate;min-height:320px;border:0;overflow:hidden;background:#11242b;box-shadow:none}
+#cinema-palace .cinema-place .cinema-tile{position:absolute;inset:0;aspect-ratio:auto;z-index:-2;transition:transform .5s}
+#cinema-palace .cinema-place:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#0a131cfa,transparent 65%);z-index:-1}
+#cinema-palace .cinema-place>div:last-child{position:absolute;inset:auto 0 0;padding:24px}
+#cinema-palace .cinema-place:hover .cinema-tile{transform:scale(1.04)}
+#cinema-palace .cinema-link{color:#d8c298;border-color:#b29b6f}
+.cinema-end{background:#080e13;border-top:1px solid #d1b67b44;padding-bottom:100px}
+.cinema-end>span{color:#d5b77d}
+.music-player{background:#080f16df;border:1px solid #c2a67163;box-shadow:0 6px 32px #0003;z-index:8}
+.music-toggle{background:#18282e;border-color:#c6ae7c;color:#e9d0a0}
+.music-info span{font-size:13px}.music-info small{font-size:12px}
+/* The archive remains readable: neutral paper at the document level, no repeated giant title banners. */
+body[data-scene]:not(.cinematic-page){--scene-surface:#eeeadf;--scene-surface2:#e0e1d5;--scene-ink:#273830;--scene-muted:#4c5d53;--scene-accent:#715038;--scene-border:#bdb9a4;--scene-light:#e5c894;background:#eeeade}
+body[data-scene]:not(.cinematic-page) .work-content{background:linear-gradient(110deg,#efebdfed,#e7e5d7f2);padding:0 clamp(24px,6vw,105px) 100px}
+body[data-scene] .world-hero{min-height:220px;background:linear-gradient(90deg,#0c161bed 12%,#0d1d26a3 54%,#16242933),url('assets/cinematic-palace.webp') center 47%/cover;grid-template-columns:1fr}
+body[data-scene] .world-hero-copy{padding:52px 6% 25px;max-width:800px}
+body[data-scene] .world-hero-art{display:none}
+body[data-scene] .world-hero .world-stats strong{color:#e0bf7e}
+body[data-scene] .world-hero h1{font-size:clamp(34px,4.8vw,65px)}
+body[data-scene] .work-nav,body[data-scene="academy"] .school-nav{position:sticky;top:var(--royal-header);background:#101e23f2!important;border:0;border-block:1px solid #cbb17839;box-shadow:0 8px 18px #0002;scrollbar-color:#ae9567 #101e23;backdrop-filter:blur(16px);justify-content:center;gap:clamp(14px,2.6vw,40px)}
+body[data-scene] .work-nav button{font-size:15px;padding:16px 4px;color:#d4d4cb}
+body[data-scene] .work-nav button.selected,body[data-scene="academy"] .school-nav button.selected{color:#f1d293!important;border-bottom-color:#e3c184!important;background:transparent}
+body[data-scene] .work-content .section-head{min-height:0;margin:0 0 30px;padding:42px 0 22px;border:0;border-bottom:1px solid #b8ac90;background:transparent;color:#263c34}
+body[data-scene] .work-content .section-head .scene-scenery,body[data-scene] .work-content .section-head .scene-particles,body[data-scene] .work-content .section-head .scene-motion{display:none}
+body[data-scene] .work-content .section-head h2{font-size:clamp(31px,4vw,48px);font-weight:600;color:#263b31;text-shadow:none;letter-spacing:-.045em;margin:0 0 10px}
+body[data-scene] .work-content .section-head .eyebrow{color:#815039;margin:0 0 7px}
+body[data-scene] .work-content .section-head>p:not(.eyebrow){color:#526155;text-shadow:none;font-size:16px}
+body[data-scene] .work-content .section-head>*:not(.scene-scenery):not(.scene-particles):not(.scene-motion){max-width:900px}
+body[data-scene] .work-content :is(.person,.sovereign,.lore-card,.record-index,.record-detail,.episode,.place,.house-card,.family,.direct-directory,.common-directory){box-shadow:none;border-radius:0}
+#work .work-hero.has-queen-motion{min-height:clamp(430px,48vw,650px);background:#101921}
+#work .work-hero.has-queen-motion:before{content:"";position:absolute;inset:-28px;background:url('assets/queen-motion-poster.webp') 50% 35%/cover;filter:blur(32px) brightness(.62);z-index:-3}
+#work .work-hero.has-queen-motion>.queen-motion-poster{inset:0 0 0 40%;background:none;mask-image:linear-gradient(90deg,transparent,#000 13%,#000 88%,transparent)}
+#work .work-hero.has-queen-motion .queen-motion-video{object-fit:contain;object-position:center}
+#work .work-hero.has-queen-motion:after{background:linear-gradient(90deg,#0b121ce8 0%,#0b121cbf 30%,#0b121c20 67%,#0b121c26),linear-gradient(0deg,#101921c7,transparent 35%)}
+#work .work-hero.has-queen-motion .hero-inner{max-width:61%;padding:70px 6%}
+#work .work-hero.has-queen-motion .hero-inner h1{font-size:clamp(35px,5.5vw,77px);line-height:1.25;color:#fff0da}
+#work .work-hero.has-queen-motion .hero-inner h1 br{display:block}
+#work .work-hero.has-queen-motion .hero-inner .hero-quote{font-size:clamp(17px,2vw,23px)}
+body[data-scene] .world-feature-caption{display:none}
+.direct-directory,.common-directory{background:#f7f3e8;border:1px solid #c0b6a0}
+.direct-link{background:transparent;border:1px solid #b9b8a4;border-radius:0;font-size:15px}
+.direct-link:hover{background:#e1e4d2}
+.direct-title h3{color:#263d34}.direct-link strong{font-size:15px}.direct-link small{font-size:13px}
+.work-directory-card{border:0;box-shadow:0 10px 25px #1d2e2620;background:#f6f3e9}
+.work-directory-cover{min-height:340px}
+.work-directory-cover.has-queen-motion{min-height:340px;background:#15252e}
+.work-directory-cover.has-queen-motion .queen-motion-video{object-fit:contain;object-position:85% center}
+.work-directory-cover.has-queen-motion .queen-motion-poster{background:linear-gradient(90deg,#102026cb,transparent),url('assets/queen-motion-poster.webp') center/cover}
+.work-directory-cover.has-queen-motion:before{background:linear-gradient(90deg,#101921e6,#10192165 55%,transparent),linear-gradient(0deg,#101921a6,transparent 45%)}
+.royal-record-open{display:block;width:100%;margin:15px 0 0;background:#243b35;color:#f9ebd1;padding:10px 14px;border:1px solid #a99a74;min-height:44px}
+.royal-record-open:hover{background:#385748}
+.royal-person-dialog{width:min(820px,95vw)}
+#royalPersonBody{padding:24px;max-height:74svh;overflow:auto}
+#royalPersonBody .royal-person-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:25px;align-items:start}
+#royalPersonBody .royal-person-layout img{width:100%;max-height:70vh;object-fit:contain}
+#royalPersonBody h3{font:500 32px var(--serif);color:#f3dfb8;margin:0 0 8px}
+#royalPersonBody h3 small{font-size:17px}
+#royalPersonBody .person-summary,#royalPersonBody p{color:#e6e1d9}
+#royalPersonBody dl{display:grid;grid-template-columns:minmax(66px,auto) 1fr;gap:10px 14px;padding:12px 0;border-top:1px solid #c2a87840}
+#royalPersonBody dt{color:#d2b780}#royalPersonBody dd{margin:0;color:#e9ded0}
+#royalPersonBody .person-quote{color:#d8bb87}
+.royal-existing-portrait{width:100%;border:0;display:block;background:#121e28;padding:0;overflow:hidden}
+.royal-existing-portrait img{width:100%;height:100%;max-height:450px;aspect-ratio:3/4;object-fit:contain}
+body[data-scene="academy"] .academy-hero{min-height:310px!important}
+@media(max-width:1000px){
+.royal-mast nav{gap:18px}.royal-mast nav a:last-child{display:none}.royal-rail{display:none!important}
+#cinema-world,#cinema-houses,#cinema-palace,#cinema-works,.cinema-atlas{padding-inline:6%}
+body[data-scene] .work-nav{justify-content:flex-start}
+}
+@media(max-width:740px){
+:root{--royal-header:58px}
+body .royal-mast,body[data-scene]:not(.cinematic-page) .royal-mast,body.cinematic-page .royal-mast{padding:0 16px}
+.royal-mast .brand{font-size:17px}.royal-mast .brand small{font-size:11px}
+.royal-mast nav{margin-left:auto;margin-right:13px;gap:13px}.royal-mast nav a{display:none}.royal-mast nav #homeNav,.royal-mast nav #workNav{display:inline;font-size:14px}
+.royal-mast .share{display:none}.royal-menu-button span{display:none}.royal-menu-button{padding:12px 4px}
+.cinematic-title{padding:115px 16px 150px}.cinematic-title h1{font-size:clamp(65px,16vw,118px)}.cinematic-title h1 em{font-size:27px}
+.cinematic-shade{background:linear-gradient(0deg,#0b1218 0%,#0b12186e 20%,#0b121838 50%,#0b12186e 86%,#0b1218c9),radial-gradient(ellipse at center,#08121d80,transparent 70%)}
+.court-winter{background-position:65% center}.title-seal{width:39px;height:42px;font-size:16px;margin-bottom:25px}
+.cinematic-bottom{grid-template-columns:1fr auto;bottom:84px;gap:8px}.cinematic-bottom .scroll-invite{display:none}.cinematic-motion{font-size:12px}
+.court-selector button{padding:5px 10px;font-size:13px}
+#cinema-world{grid-template-columns:1fr;padding-top:65px;padding-bottom:45px;gap:30px}
+.royal-index{padding:32px 6% 60px}.royal-index-links{grid-template-columns:repeat(3,1fr)}.royal-index-links a:nth-child(3){border-right:0}.royal-index-links a:nth-child(-n+3){border-bottom:1px solid #c1a77330}
+.royal-index-links a{padding:15px 4px}.royal-index-links b{font-size:29px}.royal-index-links small{font-size:12px}
+#cinema-works{padding-top:65px;padding-bottom:70px}
+#cinema-works .cinema-featured{min-height:620px;display:flex;align-items:flex-end}
+#cinema-works .cinema-featured-image.has-queen-motion .queen-motion-poster{inset:0 0 20%;mask-image:linear-gradient(0deg,transparent,#000 18%,#000 100%)}
+#cinema-works .cinema-featured-image.has-queen-motion video{object-fit:contain;object-position:center top}
+#cinema-works .cinema-featured:after{background:linear-gradient(0deg,#081018f5 0%,#0a141bdf 20%,#0a111c22 65%,transparent)}
+#cinema-works .cinema-featured-content{padding:30px 22px;min-height:0;max-width:100%;width:100%}
+#cinema-works .cinema-featured-content h3{font-size:clamp(35px,8vw,56px)}
+#cinema-works .academy-featured .cinema-featured-image{background-position:60% center!important}
+#cinema-works .academy-featured{min-height:455px}
+#cinema-palace .cinema-place{min-height:280px}
+.royal-drawer-content{padding:10px 20px 25px}.royal-drawer-content nav{gap:20px}.royal-drawer-content a{font-size:14px}
+#work .work-hero.has-queen-motion{min-height:560px;align-items:flex-end}
+#work .work-hero.has-queen-motion>.queen-motion-poster{inset:0 0 15%;mask-image:linear-gradient(0deg,transparent,#000 25%,#000)}
+#work .work-hero.has-queen-motion .queen-motion-video{object-position:center top}
+#work .work-hero.has-queen-motion:after{background:linear-gradient(0deg,#101921 0%,#101921e3 24%,#0a111c29 65%,transparent)}
+#work .work-hero.has-queen-motion .hero-inner{max-width:100%;padding:70px 6% 28px;width:100%}
+#work .work-hero.has-queen-motion .hero-inner h1{font-size:clamp(33px,7.9vw,53px)}
+#work .work-hero.has-queen-motion .hero-inner .hero-quote{font-size:16px}
+#royalPersonBody .royal-person-layout{grid-template-columns:1fr}
+#royalPersonBody .royal-person-layout img{max-height:38vh}
+}
+@media(max-width:390px){.royal-mast nav #workNav{display:none}.royal-mast nav{margin-right:9px}.cinematic-title h1{font-size:63px}.royal-index-links small{white-space:normal}.royal-drawer-content nav{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.court-view,.cinematic-title,.royal-index-links a{transition:none;animation:none}.cinematic-art{animation:none}}
+.royal-still .court-view,.royal-still .cinematic-title,.royal-still .scroll-invite i{animation:none;transition:none}
+/* Feather the actual portrait edges, rather than the larger video container. */
+@media(min-width:741px){
+ #cinema-works .cinema-featured-image.has-queen-motion .queen-motion-poster,
+ #work .work-hero.has-queen-motion>.queen-motion-poster{inset:0 7% 0 auto;height:100%;width:auto;aspect-ratio:1024/1376;max-width:63%;mask-image:linear-gradient(90deg,transparent 0%,#000 22%,#000 79%,transparent 100%)}
+ #cinema-works .cinema-featured-image.has-queen-motion .queen-motion-video,
+ #work .work-hero.has-queen-motion .queen-motion-video{object-fit:cover}
+ #cinema-works .cinema-featured-content{max-width:53%}
+ #cinema-works .cinema-featured-content h3{font-size:clamp(35px,5vw,68px)}
+ .cinematic-motion{transform:translateY(-66px)}
+}
+@media(max-width:740px){
+ #cinema-works .cinema-featured-image.has-queen-motion video,#work .work-hero.has-queen-motion .queen-motion-video{object-fit:cover}
+}
+#cinema-works .cinema-featured:hover{box-shadow:none}
+#cinema-works .cinema-featured:hover .cinematic-main-btn{background:#e9d3a4;color:#102027}
+#royalPersonBody .person-label,#royalPersonBody .eyebrow{color:#d9bd8b}
+body[data-scene]:not(.cinematic-page) footer{background:#101e23;border-color:#af976c66}
+body[data-scene] .work-content .section-head.scene-enter>*{animation:none}
+
+/* Royal court ambience: three distinct cinematic color palettes and live weather. */
+.court-winter{background-image:url('assets/court-winter-hd.webp');filter:saturate(1.18) contrast(1.055) brightness(1.045)}
+.court-spring{background-image:url('assets/court-spring-hd.webp');filter:saturate(1.09) contrast(1.025) brightness(1.015)}
+.court-dusk{background-image:url('assets/court-dusk-hd.webp');filter:saturate(1.10) contrast(1.025) brightness(1.015)}
+.court-view{transform:scale(1.015);transform-origin:54% 53%;overflow:hidden}
+[data-court-scene="winter"] .court-winter,[data-court-scene="spring"] .court-spring,[data-court-scene="dusk"] .court-dusk{animation:royal-view-breathe 28s ease-in-out infinite alternate}
+@keyframes royal-view-breathe{0%{transform:scale(1.015)}100%{transform:scale(1.055)}}
+.court-view::before,.court-view::after{content:"";position:absolute;inset:0;pointer-events:none;will-change:opacity,transform}
+.court-winter::before{mix-blend-mode:screen;background:radial-gradient(ellipse at 77% 8%,#b3d9ff42 0%,#5f9eff18 20%,transparent 51%),radial-gradient(ellipse at 79% 56%,#fbc57722 0%,transparent 31%),radial-gradient(ellipse at 30% 87%,#7faadb12,transparent 38%);animation:winter-radiance 10s ease-in-out infinite alternate}
+.court-winter::after{background:radial-gradient(ellipse at 19% 88%,#bedaff25 0%,transparent 31%),radial-gradient(ellipse at 80% 100%,#ccddff26 0%,transparent 42%);animation:royal-mist 15s ease-in-out infinite alternate}
+.court-spring::before{mix-blend-mode:screen;background:radial-gradient(ellipse at 19% 28%,#ffd3ab53 0%,#eb8fab16 24%,transparent 57%),radial-gradient(ellipse at 64% 74%,#eab1c824,transparent 42%);animation:spring-radiance 11s ease-in-out infinite alternate}
+.court-spring::after{background:radial-gradient(ellipse at 0% 65%,#fff4df32 0%,transparent 49%),radial-gradient(ellipse at 72% 76%,#ffe4e32d,transparent 37%),linear-gradient(0deg,transparent 16%,#f3dbc214 29%,transparent 42%);animation:royal-mist 13s ease-in-out infinite alternate}
+.court-dusk::before{mix-blend-mode:screen;background:radial-gradient(ellipse at 13% 22%,#ffbb6f7a 0%,#ffae4c27 20%,transparent 61%),conic-gradient(from 119deg at 14% 22%,transparent 0deg,#ffcca91c 9deg,transparent 17deg,#ffd08b21 28deg,transparent 34deg,#ffd1a018 44deg,transparent 55deg);animation:dusk-radiance 12s ease-in-out infinite alternate}
+.court-dusk::after{background:radial-gradient(ellipse at 9% 32%,#ffdb8a25,transparent 29%),radial-gradient(ellipse at 72% 100%,#ffb6541a,transparent 37%);animation:royal-mist 16s ease-in-out infinite alternate}
+@keyframes winter-radiance{from{opacity:.55;transform:scale(1)}to{opacity:1;transform:scale(1.075)}}
+@keyframes spring-radiance{from{opacity:.75;transform:translateX(-1%)}to{opacity:1;transform:translateX(2%)}}
+@keyframes dusk-radiance{from{opacity:.75;transform:scale(1) rotate(-1deg)}to{opacity:1;transform:scale(1.035) rotate(1deg)}}
+@keyframes royal-mist{from{opacity:.53;transform:translateX(-4%) scale(1.04)}to{opacity:1;transform:translateX(4%) scale(1.08)}}
+.cinematic-hero:not([data-court-scene="winter"]) #snowCanvas{visibility:visible}
+.cinematic-shade{background:linear-gradient(0deg,#081119 0%,#0811198c 16%,#0a162114 45%,transparent 68%,#08111948 100%),radial-gradient(ellipse at 50% 44%,#08101957,transparent 63%)}
+.cinematic-hero[data-court-scene="spring"] .cinematic-shade{background:linear-gradient(0deg,#0b1417 0%,#10202470 17%,#1823280c 50%,transparent 80%,#19232425 100%),radial-gradient(ellipse at 50% 43%,#2533395e,transparent 62%)}
+.cinematic-hero[data-court-scene="dusk"] .cinematic-shade{background:linear-gradient(0deg,#101612 0%,#15221970 17%,#18211b11 49%,transparent 80%,#181d1b27 100%),radial-gradient(ellipse at 50% 43%,#22272268,transparent 62%)}
+.cinematic-hero .cinematic-title h1{color:#fff0cb;text-shadow:0 2px 18px #071018a8,0 0 30px #ffe2a02c}
+.cinematic-hero .cinematic-title h1 span{filter:drop-shadow(0 4px 13px #091213a0)}
+.cinematic-hero .title-seal{box-shadow:0 0 30px #e3b3673d,0 4px 20px #0005}
+.cinematic-motion{min-width:136px;text-align:center}
+.royal-still .court-view,.royal-still .court-view::before,.royal-still .court-view::after{animation:none!important}
+.royal-still .court-view::before,.royal-still .court-view::after{opacity:0!important}
+@media(prefers-reduced-motion:reduce){.court-view,.court-view::before,.court-view::after{animation:none!important}}
+.cinematic-hero .cinematic-tagline,.cinematic-hero .cinematic-title h1 em,.cinematic-hero .royal-text-link{color:#fff0d8;text-shadow:0 2px 4px #080f13,0 0 13px #091015,0 0 24px #0007}
+.cinematic-hero .cinematic-tagline{font-weight:600}
+
+
+/* Registered royal portraits retain the full original proportions and watermark. */
+.royal-registered-portrait{border:1px solid #b89c6b85;background:#182122;box-shadow:0 7px 24px #17171124}
+.royal-registered-portrait img{width:100%;height:auto;max-height:none;aspect-ratio:930/1536;object-fit:contain}
+.royal-registered-portrait:hover,.royal-gallery-thumb:hover{outline:1px solid #d5b778;outline-offset:2px}
+.royal-gallery-thumb{display:block;width:100%;min-width:0;padding:0;background:#192325;border:1px solid #b49a6d85;overflow:hidden}
+.royal-gallery-thumb img{display:block;width:100%;height:auto;aspect-ratio:930/1536;object-fit:contain}
+#royalPersonBody .royal-record-figure{margin:0;background:#0d151a;border:1px solid #b49a6d6b}
+#royalPersonBody .royal-record-figure img{height:auto;max-height:60svh;aspect-ratio:930/1536;margin:auto;object-fit:contain}
+#royalPersonBody .royal-record-figure figcaption{padding:6px 10px;text-align:center;font-size:14px;color:#e5cf9f}
+.royal-record-thumbs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:10px}
+#royalPersonBody .royal-record-thumbs img{height:auto;max-height:none;aspect-ratio:930/1536}
+.royal-record-thumbs .royal-gallery-thumb[aria-pressed="true"]{outline:2px solid #e2c489;outline-offset:1px}
+@media(max-width:650px){#royalPersonBody .royal-record-figure img{max-height:62svh}.royal-record-thumbs{gap:8px}}

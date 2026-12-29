@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101921">
+<title>연휘국 燕輝國 | Bin_2yam</title>
+<meta name="description" content="Bin_2yam의 창작 세계관과 인물, 이야기를 모은 작품 아카이브">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="cinematic.css?v=2"><link rel="stylesheet" href="scenes.css?v=4"><link rel="stylesheet" href="universe.css?v=5"><link rel="stylesheet" href="region-details.css?v=6"><link rel="stylesheet" href="local-atlas.css?v=6"><link rel="stylesheet" href="houses.css?v=7">
+<link rel="stylesheet" href="government.css?v=17">
+<link rel="stylesheet" href="academy.css?v=16"><link rel="stylesheet" href="navigation.css?v=16">
+<link rel="stylesheet" href="queen-motion.css?v=2"><link rel="stylesheet" href="royal-renewal.css?v=18"><style>
+#royalGateHost{display:none}
+html.royal-entry-active,html.royal-entry-active body{overflow:hidden;overscroll-behavior:none}
+html.royal-entry-active{background:#101718}
+html.royal-entry-active #royalGateHost{display:block;position:fixed;inset:0;z-index:2147483000;isolation:isolate}
+html.royal-entry-active:not(.royal-entry-revealing) #royalGateHost{background:#101718}
+html.royal-entry-active:not(.royal-entry-revealing) body>:is(header,main,footer,.music-player){visibility:hidden}
+html.royal-entry-active:not(.royal-entry-title-in) .cinematic-title{opacity:0;animation:none}
+html.royal-entry-title-in .cinematic-title{animation:title-in 1.5s cubic-bezier(.2,.8,.2,1) both}
+html.royal-entry-complete .cinematic-title{opacity:1;animation:none;transform:none;filter:none}
+@media(prefers-reduced-motion:reduce){html.royal-entry-title-in .cinematic-title{animation:none;opacity:1}}
+</style>
+<script>
+if(!location.hash||location.hash==="#intro"){
+ document.documentElement.classList.add("royal-entry-active");
+ const gateImage=document.createElement("link");gateImage.rel="preload";gateImage.as="image";gateImage.href="assets/royal-gate.png";document.head.append(gateImage);
+ setTimeout(()=>{if(!window.royalEntryReady)document.documentElement.classList.remove("royal-entry-active")},12000);
+}
+</script>
+<link rel="stylesheet" href="unpublished.css?v=1"></head>
+<body class="cinematic-page">
+<div id="royalGateHost" role="dialog" aria-modal="true" aria-label="연휘국 입장"><template shadowrootmode="open"><style>
+:host{display:block;color:#fff0cf;--gold:#eac88b;--ivory:#fff0cf;--dark:#091819;font-family:"Noto Serif CJK KR","Batang","Nanum Myeongjo",serif}
+*{box-sizing:border-box}
+.stage{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#101718}
+.stage.reveal-site{background:transparent}
+button{cursor:pointer;color:inherit;font:inherit}button:focus-visible{outline:2px solid #f8d58f;outline-offset:6px}
+.gate-backdrop{position:absolute;inset:0;z-index:2;background:#101116;overflow:hidden;pointer-events:none}
+.gate-backdrop:before{content:"";position:absolute;inset:-36px;background:url('assets/royal-gate.png') center/cover;filter:blur(27px) brightness(.56) saturate(1.2);transform:scale(1.1)}
+.gate-backdrop:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 23%,#0712198c 90%)}
+.traversing .gate-backdrop{animation:backdrop-out .46s linear both}
+@keyframes backdrop-out{0%,76%{opacity:1}100%{opacity:0}}
+.camera{position:absolute;inset:0;display:grid;place-items:center;z-index:3;pointer-events:none}
+.gate-scene{position:relative;width:min(100vw,150dvh);aspect-ratio:3/2;isolation:isolate;transform-origin:50% 57%;transform:scale(1);will-change:transform}
+.gate-photo,.frame{position:absolute;inset:0;width:100%;height:100%;background:url('assets/royal-gate.png') center/100% 100% no-repeat}
+.gate-photo{z-index:5}
+/* The area outside the image must never expose the next background while the camera is at the gate.
+   A dark surround moves with the architecture and leaves the view only when we pass inside. */
+.traversing .gate-scene::before{content:"";position:absolute;inset:0;z-index:0;box-shadow:0 0 0 100vmax #05080a;pointer-events:none}
+.blackout{position:absolute;inset:0;z-index:11;background:#050b10;opacity:0;visibility:hidden;pointer-events:none;display:grid;place-items:center;isolation:isolate;overflow:hidden}
+.blackout::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 47%,#243333 0%,#111b21 30%,#080e15 62%,#030609 100%)}
+.blackout::after{content:"";position:absolute;inset:0;z-index:-1;background:url('assets/royal-gate.png') center/cover no-repeat;opacity:.075;filter:saturate(.65) brightness(.62) blur(5px);mask-image:linear-gradient(90deg,#000c,transparent 40%,transparent 60%,#000c)}
+.loading-panel{width:min(80vw,430px);display:grid;justify-items:center;gap:16px;text-align:center;opacity:0;color:#e8c68a;transform:translateY(5px)}
+.loading-crest{position:relative;display:grid;place-items:center;width:76px;aspect-ratio:1;border:1px solid #d4aa6b;background:linear-gradient(150deg,#672a32,#3e1a20);box-shadow:inset 0 0 0 4px #54262b,0 0 42px #e3b16c24;outline:1px solid #d4aa6b66;outline-offset:6px;transform:rotate(-3deg);font:600 27px/1.05 "Noto Serif CJK KR","Batang",serif;text-shadow:0 2px 7px #140b0b}
+.loading-name{font:500 clamp(28px,5vw,51px)/1.3 "Noto Serif CJK KR","Batang",serif;letter-spacing:.28em;padding-left:.28em;color:#f2d69d;text-shadow:0 0 28px #d6b47a30}
+.loading-meter{position:relative;width:100%;height:2px;margin-top:14px;background:#b48d4d33;box-shadow:0 0 0 1px #b48d4d1f}
+.loading-fill{position:absolute;left:0;top:0;width:100%;height:100%;background:linear-gradient(90deg,#9b6a37,#f1d399 86%,#fff2c7);transform:scaleX(0);transform-origin:0 center;box-shadow:0 0 10px #dfac6e72}
+.loading-meter:before,.loading-meter:after{content:"";width:6px;height:6px;position:absolute;top:50%;background:#b58f55;transform:translateY(-50%) rotate(45deg);z-index:1}
+.loading-meter:before{left:-3px}.loading-meter:after{right:-3px}
+.loading-label{font:500 12px/1.4 Arial,sans-serif;letter-spacing:.43em;padding-left:.43em;color:#d7bb82;margin-top:1px}
+.traversing .loading-panel{animation:loading-panel-in 1.98s ease 4.17s both}
+.traversing .loading-fill{animation:loading-progress 1.69s cubic-bezier(.24,.15,.26,.98) 4.38s both}
+@keyframes loading-panel-in{0%{opacity:0;transform:translateY(5px)}15%,88%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes loading-progress{0%{transform:scaleX(0)}34%{transform:scaleX(.34)}65%{transform:scaleX(.76)}100%{transform:scaleX(1)}}
+.traversing .blackout{visibility:visible;animation:cinematic-blackout 2.66s cubic-bezier(.37,0,.3,1) 3.92s both}
+@keyframes cinematic-blackout{0%{opacity:0}12%{opacity:1}84%{opacity:1}100%{opacity:0;visibility:hidden}}
+/* First open into an unlit passage. Only swap to the destination while the
+   screen is entirely black, after both door leaves have finished swinging. */
+.traversing .camera{animation:gate-cut 8s steps(1,end) both}
+@keyframes palace-cut{0%,55.9%{opacity:0}56%,100%{opacity:1}}
+@keyframes gate-cut{0%,55.9%{opacity:1}56%,100%{opacity:0}}
+.entered .blackout{display:none}
+.traversing .gate-photo{animation:photo-away 6.25s steps(1,end) both}
+@keyframes photo-away{0%,8%{visibility:visible}8.1%,100%{visibility:hidden}}
+/* The jambs, lintel, sill and silk hangings remain fixed. Only carved door panels pivot. */
+.frame{z-index:4}
+.frame.top{clip-path:polygon(0 0,100% 0,100% 18.6%,84% 18.6%,80.9% 25.3%,79.1% 26.5%,78.5% 18.6%,21.5% 18.6%,21% 26.5%,19.2% 25.3%,16% 18.6%,0 18.6%)}
+.frame.left{clip-path:polygon(0 0,22.4% 0,22.4% 19.2%,19.1% 25.6%,16.05% 96.2%,16.05% 100%,0 100%)}
+.frame.right{clip-path:polygon(100% 0,77.6% 0,77.6% 19.2%,80.9% 25.6%,84% 96.2%,84% 100%,100% 100%)}
+.frame.bottom{clip-path:inset(96.2% 0 0 0)}
+.door-space{position:absolute;inset:0;z-index:3;perspective:var(--perspective,1250px);perspective-origin:50% 57%;transform-style:preserve-3d}
+.door{position:absolute;top:18.5%;width:34%;height:77.9%;transform-style:preserve-3d;backface-visibility:hidden;will-change:transform}
+.door.left{left:16%;transform-origin:0 50%;transform:rotateY(0deg)}
+.door.right{left:50%;transform-origin:100% 50%;transform:rotateY(0deg)}
+.door-face{position:absolute;inset:0;overflow:hidden;backface-visibility:hidden}
+.door-face:before{content:"";position:absolute;width:294.117647%;height:128.369705%;top:-23.748395%;background:url('assets/royal-gate.png') center/100% 100% no-repeat}
+.door.left .door-face:before{left:-47.058824%}
+.door.right .door-face:before{left:-147.058824%}
+.door-face:after{content:"";position:absolute;inset:0;opacity:0;background:linear-gradient(90deg,#0910146b,transparent 60%,#fff1b225);box-shadow:inset -2px 0 6px #ffdbaa40}
+.door.right .door-face:after{transform:scaleX(-1)}
+.door-edge{position:absolute;top:0;bottom:0;width:14px;background:linear-gradient(90deg,#281b13,#94704b 48%,#302016);transform-origin:0 50%;backface-visibility:visible}
+.door.left .door-edge{left:100%;transform:rotateY(90deg)}.door.right .door-edge{right:100%;transform:rotateY(-90deg)}
+.traversing .door.left{animation:swing-left 5.1s cubic-bezier(.39,.035,.21,.97) both}
+.traversing .door.right{animation:swing-right 5.1s cubic-bezier(.39,.035,.21,.97) both}
+.traversing .door-face:after{animation:door-light 5.1s ease both}
+@keyframes swing-left{0%,13%{transform:rotateY(0deg)}25%{transform:rotateY(12deg)}50%{transform:rotateY(64deg)}76%,100%{transform:rotateY(89deg)}}
+@keyframes swing-right{0%,13%{transform:rotateY(0deg)}25%{transform:rotateY(-12deg)}50%{transform:rotateY(-64deg)}76%,100%{transform:rotateY(-89deg)}}
+@keyframes door-light{0%,13%{opacity:0}55%{opacity:.66}100%{opacity:.95}}
+/* Camera moves into the doorway, so the stationary surrounding architecture travels past the viewer. */
+.traversing .gate-scene{animation:walk-through 6.25s linear both}
+@keyframes walk-through{0%{transform:scale(1)}12%{transform:scale(1.012)}31%{transform:scale(1.065)}47%{transform:scale(1.21)}60%{transform:scale(1.49)}70%{transform:scale(2.00)}80%{transform:scale(2.95)}91%{transform:scale(4.3)}100%{transform:scale(5.65)}}
+.portal{position:absolute;left:16%;right:16%;top:18.6%;bottom:3.8%;z-index:1;background:#080f16;filter:brightness(.9);opacity:0}
+.portal:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 28px 6px #080f16bd;background:linear-gradient(0deg,#b4cfe117,transparent 38%)}
+.traversing .portal{display:block;opacity:1;filter:none;background:radial-gradient(ellipse at 50% 68%,#23313a 0%,#101b23 27%,#070d12 61%,#05080a 100%);box-shadow:inset 0 0 48px 15px #04080ca0}
+.traversing .portal:after{box-shadow:inset 0 0 28px 6px #020609a0;background:linear-gradient(0deg,#1e2c344d,transparent 44%)}
+@keyframes portal-out{0%,11%{opacity:1}51%{opacity:1}69%{opacity:.2}78%,100%{opacity:0}}
+/* Winter air is behind the door, rather than a gold confetti overlay. */
+.air{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none}
+.air canvas{width:100%;height:100%;display:block}
+.haze{position:absolute;left:-25%;right:-25%;height:43%;bottom:-7%;background:radial-gradient(ellipse at 45% 100%,#c1d9e542,transparent 66%),radial-gradient(ellipse at 70% 70%,#9eb4cc23,transparent 65%);filter:blur(16px);transform:translateX(-8%);opacity:0}
+.traversing .haze{animation:haze-drift 6.25s ease both}
+.entered .haze{opacity:.14}
+@keyframes haze-drift{0%,12%{opacity:0;transform:translateX(-10%)}45%{opacity:.56}85%{opacity:.28;transform:translateX(10%)}100%{opacity:.14;transform:translateX(12%)}}
+.invitation{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:max(3.9vh,24px) 18px max(3.7vh,24px);pointer-events:none}
+.traversing .invitation{animation:invite-out .65s ease both}
+@keyframes invite-out{0%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
+.wordmark{font:500 clamp(30px,5.2vw,65px)/1.1 "Noto Serif CJK KR","Batang",serif;letter-spacing:.25em;padding-left:.25em;text-shadow:0 3px 14px #05090b,0 0 25px #090b0c;color:#ffedbe;text-align:center}
+.wordmark small{display:block;font:500 13px/1.5 Arial,sans-serif;letter-spacing:.5em;padding-left:.5em;margin-top:6px;color:#f1d7a4}
+.enter{pointer-events:auto;display:grid;justify-items:center;gap:12px;background:none;border:0;text-align:center;padding:8px 20px;filter:drop-shadow(0 3px 12px #000b)}
+.engraved-seal{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;width:clamp(74px,9vw,112px);aspect-ratio:1;align-items:center;justify-items:center;gap:0;padding:10px;border:2px solid #efce88;outline:1px solid #d7b47299;outline-offset:4px;background:radial-gradient(ellipse at 22% 15%,#3b7865,#123a34 66%,#122823);color:#ffdfa2;box-shadow:inset 0 0 0 3px #163f36,inset 0 0 0 4px #dabc8677,inset 0 0 15px #0009,0 0 36px #e1bf6a36;font:600 clamp(22px,3vw,33px)/1 "Noto Serif CJK KR","Batang",serif;text-shadow:0 2px 4px #3d2d15;transition:transform .2s,box-shadow .2s}
+.enter:hover .engraved-seal{transform:scale(1.04);box-shadow:inset 0 0 0 3px #163f36,inset 0 0 0 4px #dabc8677,0 0 40px #f7d49a77}
+.enter-label{font-size:clamp(18px,2.25vw,25px);letter-spacing:.09em;line-height:1.3;color:#fff1d4;text-shadow:0 2px 10px #000}
+.enter-hint{font:500 15px/1.5 Arial,sans-serif;color:#fff1d2;text-shadow:0 2px 8px #000,0 1px 4px #000;margin-top:0;letter-spacing:.035em}
+.sound,.skip,.replay{position:absolute;z-index:10;top:max(18px,env(safe-area-inset-top));background:#09171bb8;color:#f4e0b6;border:1px solid #d6ad6c65;min-height:44px;padding:9px 13px;font:500 14px/1.4 Arial,sans-serif;backdrop-filter:blur(9px)}
+.sound{left:max(18px,env(safe-area-inset-left));display:flex;align-items:center;gap:8px}.sound i{font:18px/1 Arial;color:#ecc37c}.skip{right:max(18px,env(safe-area-inset-right))}.replay{top:auto;bottom:max(22px,env(safe-area-inset-bottom));right:max(20px,env(safe-area-inset-right))}
+.replay{display:none}.entered .replay{display:block}.entered .skip{display:none}
+.traversing .sound,.traversing .skip{opacity:.6}
+.entered .camera,.entered .gate-backdrop,.entered .invitation{display:none}
+@media(max-aspect-ratio:1/1){
+  .invitation{justify-content:space-between;padding-top:max(12vh,90px);padding-bottom:max(9vh,40px)}
+  .wordmark{font-size:clamp(38px,10vw,63px)}
+  .palace-art{background-position:65% center}
+  .portal{background-position:65% center}
+  .engraved-seal{width:84px;font-size:25px}
+  .palace h1{font-size:clamp(60px,15vw,112px)}.palace h2{font-size:28px}
+  .palace p{font-size:17px;max-width:94%}
+  .camera .gate-scene{transform-origin:50% 57%}
+  .traversing .gate-scene{animation-name:walk-through-tall}
+  @keyframes walk-through-tall{0%{transform:scale(1)}12%{transform:scale(1.015)}31%{transform:scale(1.14)}47%{transform:scale(1.6)}60%{transform:scale(2.2)}72%{transform:scale(3.3)}87%{transform:scale(5.8)}100%{transform:scale(8.2)}}
+}
+@media(max-height:450px) and (min-aspect-ratio:1/1){
+  .invitation{padding:16px 12px}.wordmark{font-size:30px}.wordmark small{font-size:10px}.engraved-seal{width:58px;font-size:18px;padding:5px}.enter{gap:8px}.enter-label{font-size:17px}.enter-hint{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.air{display:none}}
+
+.stage.reveal-site .sound,.stage.reveal-site .skip{animation:entry-controls-out .4s ease 1.5s both;pointer-events:none}
+@keyframes entry-controls-out{to{opacity:0;visibility:hidden}}
+</style>
+<div class="stage" id="stage">
+<div class="gate-backdrop" aria-hidden="true"></div>
+<div class="camera" aria-hidden="true">
+ <div class="gate-scene" id="gateScene">
+  <div class="portal"></div>
+  <div class="door-space">
+   <div class="door left"><div class="door-face"></div><div class="door-edge"></div></div>
+   <div class="door right"><div class="door-face"></div><div class="door-edge"></div></div>
+  </div>
+  <div class="frame top"></div><div class="frame left"></div><div class="frame right"></div><div class="frame bottom"></div>
+  <div class="gate-photo"></div>
+ </div>
+</div>
+<section class="invitation" id="invitation" aria-label="연휘국 왕문 개방">
+ <div class="wordmark">燕輝國<small>YEONHWI</small></div>
+ <button id="enter" class="enter" aria-label="국새를 터치하여 입장" type="button">
+  <span class="engraved-seal" aria-hidden="true"><b>燕</b><b>輝</b><b>國</b><b>印</b></span>
+  <span class="enter-hint">국새를 터치하여 입장</span>
+ </button>
+</section>
+<div class="blackout" aria-hidden="true">
+ <div class="loading-panel">
+  <div class="loading-crest">燕<br>輝</div>
+  <div class="loading-name">燕輝國</div>
+  <div class="loading-meter"><div class="loading-fill"></div></div>
+  <div class="loading-label">LOADING</div>
+ </div>
+</div>
+<button class="sound" id="sound" aria-pressed="false" type="button"><i aria-hidden="true">♫</i><span>음악 켜기</span></button>
+<button class="skip" id="skip" type="button">건너뛰기</button>
+<audio id="doorFx" src="assets/gate-opening.mp3" preload="auto"></audio>
+</div></template></div>
+
+<header class="mast royal-mast">
+<a class="brand" href="#intro" aria-label="연휘국 첫 화면"><span class="sigil" aria-hidden="true">燕輝</span><span>연휘국<small>@Bin_2yam</small></span></a>
+<nav aria-label="주 메뉴"><a href="#home" id="homeNav">작품</a><a href="#world/lore" id="workNav">세계관</a><a href="#world/characters">인물</a><a href="#world/geography">지도</a><a href="#academy">천월학궁</a></nav>
+<div class="royal-nav-actions"><button id="share" class="share" title="현재 페이지 주소 복사" aria-label="현재 페이지 링크 복사">링크 복사</button><button id="royalMenuOpen" class="royal-menu-button" aria-haspopup="dialog" aria-label="전체 메뉴 열기"><i aria-hidden="true"></i><span>전체 메뉴</span></button></div>
+</header>
+<main>
+<section id="intro" class="cinematic-root">
+<div class="cinematic-hero" data-court-scene="winter">
+<div class="cinematic-art" aria-hidden="true"><div class="court-view court-winter"></div><div class="court-view court-spring"></div><div class="court-view court-dusk"></div></div><div class="cinematic-shade" aria-hidden="true"></div><canvas id="snowCanvas" aria-hidden="true"></canvas>
+<div class="cinematic-title">
+<div class="title-seal" aria-hidden="true">燕<br>輝</div>
+<h1><span>燕輝國</span><em>연휘국</em></h1>
+<div class="cinematic-rule" aria-hidden="true"></div><p class="cinematic-tagline">한 나라, 여러 시대, 이어지는 인연.</p>
+<div class="cinematic-actions"><button type="button" id="royalEnter" class="royal-enter" data-scroll="cinema-world">왕도의 문을 열다</button><button data-scroll="cinema-works" class="royal-text-link">작품 감상</button></div>
+</div>
+<div class="cinematic-bottom"><div class="court-selector"><span id="courtSceneLabel" aria-live="polite">왕도의 설야</span><div role="group" aria-label="왕도의 풍경 선택"><button data-court="winter" aria-pressed="true">설야</button><button data-court="spring" aria-pressed="false">연못</button><button data-court="dusk" aria-pressed="false">노을</button></div></div><button class="scroll-invite" data-scroll="cinema-world"><span>아래로 스크롤</span><i aria-hidden="true"></i></button><button id="motionToggle" class="cinematic-motion" aria-pressed="true">눈발·달빛 효과 끄기</button></div>
+</div>
+<div id="royalRail" class="royal-rail" hidden aria-label="연휘국 장면 바로가기"><button data-scroll="intro">입구</button><button data-scroll="cinema-world">세계관</button><button data-scroll="cinema-works">작품</button><button data-scroll="cinema-atlas">국토</button><button data-scroll="cinema-houses">가문</button><button data-scroll="cinema-palace">궁궐</button></div>
+
+<section class="cinema-section cinema-world" id="cinema-world">
+<div class="cinema-world-text reveal-cinema"><p class="cinema-kicker">燕輝國 · 世界觀</p><h2>찬란한 왕조,<br>그 안의 이야기.</h2><p>조선을 모티브로 한 가상의 동양 왕조, 연휘국. 국왕과 사대부가 지키는 질서와 예법 아래 서로 다른 운명의 인물들이 살아간다.</p><p>왕실의 혼인과 가문의 명예, 궁중의 일상과 조정의 권력. 하나의 나라를 공유하는 이야기들이 시대를 넘어 이어진다.</p><a class="cinema-paper-btn" href="#world/lore">세계관 도감 열람</a></div>
+<div class="cinema-world-art reveal-cinema"><div class="cinema-tile tile-throne" role="img" aria-label="웅장한 정명전의 배경 일러스트"></div><div class="cinema-image-caption"><strong>正明殿 · 정명전</strong></div></div>
+</section>
+
+<section class="royal-index" aria-label="연휘국 기록 바로가기">
+<div class="royal-index-heading"><h2>왕조의 기록</h2><p>한곳에서 펼쳐 보는 연휘국의 세계</p></div>
+<div class="royal-index-links">
+<a href="#world/lore"><b>國</b><span>세계관</span><small>왕조와 풍습</small></a>
+<a href="#world/characters"><b>人</b><span>인물록</span><small>왕실과 인연</small></a>
+<a href="#world/houses"><b>家</b><span>가문 도감</span><small>스무 가문</small></a>
+<a href="#world/government/structure"><b>官</b><span>관제·관직</span><small>조정과 관료</small></a>
+<a href="#world/geography"><b>地</b><span>국토 지도</span><small>팔주삼경</small></a>
+<a href="#world/history"><b>史</b><span>연대기</span><small>시대를 잇는 기록</small></a>
+</div></section>
+<section class="cinema-works" id="cinema-works"><div class="cinema-inner"><div class="cinema-section-head reveal-cinema"><h2>연휘국의 이야기</h2><p>하나의 왕조에서 피어난 서로 다른 운명.</p></div><a class="cinema-featured reveal-cinema" href="#work"><div class="cinema-featured-image has-queen-motion"><div class="queen-motion-poster"><video class="queen-motion-video" muted loop autoplay playsinline preload="none" poster="assets/queen-motion-poster.webp" aria-label="한옥련 모션 표지" data-motion-src="assets/queen-motion.mp4"></video></div></div><div class="cinema-featured-content"><p class="cinema-kicker">궁중 로맨스 · 국혼 1년 후</p><h3>내 아우를<br>사랑했던 중전</h3><p>부부의 연은 맺었으나,<br>마음의 연은 맺지 못하였다.</p><span class="cinematic-main-btn">작품 열람</span></div></a><a class="cinema-featured academy-featured reveal-cinema" href="#academy/martial"><div class="cinema-featured-image" role="img" aria-label="무학원편 미공개"></div><div class="cinema-featured-content"><p class="cinema-kicker">동양풍 아카데미 · 미공개</p><h3>천월학궁<br>무학원편</h3><p>작품 공개 이후 열람할 수 있습니다.</p><span class="cinematic-main-btn unpublished-button">미공개</span></div></a><div class="cinema-section-actions"><a href="#world/works" class="cinematic-sub-btn">작품별 바로가기</a><a href="#academy" class="cinematic-sub-btn">천월학궁 전체</a><a href="#world/history" class="cinematic-sub-btn">통합 연대기</a></div></div></section>
+<section class="cinema-atlas" id="cinema-atlas"><div class="atlas-hero-art" aria-hidden="true"></div><div class="atlas-intro reveal-cinema"><p class="cinema-kicker">八州三京 · ATLAS</p><h2>산과 바다 사이,<br>여덟 주와 세 경.</h2><p>북쪽 설산에서 남쪽 다도해까지. 초승달처럼 굽은 해안과 왕도의 물길을 따라 새롭게 펼쳐지는 국토를 만나보세요.</p><div class="atlas-stats"><span><strong>8</strong> 주</span><span><strong>3</strong> 경</span></div><a class="cinematic-main-btn" href="#world/geography">국토 지도 열람</a></div><a class="atlas-preview reveal-cinema" href="#world/geography"><img src="assets/national-map.png" alt="팔주삼경 왕실 지도" loading="lazy"><span>팔주삼경전도 · 지명과 행정구역</span></a></section>
+<section class="cinema-houses" id="cinema-houses"><div class="cinema-inner"><div class="cinema-section-head reveal-cinema"><p class="cinema-kicker">家門 · 紋章</p><h2>하나의 왕실, 일곱 명문.</h2><p>왕실과 칠대명문, 열두 유력가문의 이름과 문장을 만나다.</p></div><div class="cinema-house-grid"><a class="cinema-house reveal-cinema" href="#world/houses"><div class="cinema-emblem emblem-dragon" role="img" aria-label="천율 이씨 황금 용 휘장"></div><div class="cinema-house-text"><p class="cinema-kicker">天栗 李氏</p><h3>천율 이씨</h3><p>연휘국의 왕실 · 왕권과 명예</p><span>가문 기록 열람</span></div></a><a class="cinema-house reveal-cinema" href="#world/houses"><div class="cinema-emblem emblem-peony" role="img" aria-label="청원 한씨 모란 휘장"></div><div class="cinema-house-text"><p class="cinema-kicker">淸原 韓氏</p><h3>청원 한씨</h3><p>명문 사대부 · 학문과 예법</p><span>가문 기록 열람</span></div></a></div><div class="cinema-section-actions"><a class="cinematic-main-btn" href="#world/houses">20개 가문 전체 열람</a></div></div></section>
+
+<section class="cinema-section cinema-palace" id="cinema-palace"><div class="cinema-section-head reveal-cinema"><p class="cinema-kicker">宮闕 · 官署</p><h2>궁궐의 사계</h2><p>연휘국의 궁궐과 관청에는 저마다 다른 이야기가 깃들어 있다.</p></div><div class="cinema-palace-grid"><a href="#work/gazetteer/1" class="cinema-place reveal-cinema"><div class="cinema-tile tile-snow" role="img" aria-label="눈 내리는 청연당"></div><div><h3>청연당</h3><p>눈 내리는 겨울 저녁</p></div></a><a href="#work/gazetteer/2" class="cinema-place reveal-cinema"><div class="cinema-tile tile-spring" role="img" aria-label="꽃이 만개한 화영전"></div><div><h3>화영전</h3><p>꽃이 만개한 봄날</p></div></a><a href="#work/gazetteer/3" class="cinema-place reveal-cinema"><div class="cinema-tile tile-night" role="img" aria-label="등불이 빛나는 연경루"></div><div><h3>연경루</h3><p>등불이 비치는 여름밤</p></div></a></div><div class="cinema-section-actions"><a class="cinema-paper-btn" href="#work/map">궁궐 전도 및 외관 갤러리</a><a class="cinema-link" href="#work/gazetteer">34개 전각·관청 상세 기록</a></div></section>
+
+
+
+<div class="cinema-end"><span>燕 輝 國</span><p>© Bin_2yam · 창작 세계관 아카이브</p><button data-scroll="intro" class="cinema-end-link">처음으로 돌아가기</button></div>
+</section>
+
+<section id="home" class="page" hidden>
+<div class="home-intro"><div><p class="eyebrow">THE STORY ARCHIVE</p><h1>이야기의<br>문을 열다<span>.</span></h1><p class="lead">인물과 세계, 그리고 그 사이에 남겨진 이야기들.<br>Bin_2yam의 창작 세계를 기록합니다.</p></div><div class="home-side"><p>작품 목록</p><strong id="homeWorkCount">01</strong><span>WORLD IN ARCHIVE</span></div></div>
+<div class="section-line"><h2>세계관 프로젝트</h2><span>장기 연재 세계관</span></div>
+<div class="world-home"><a class="world-banner" href="#world"><div class="world-banner-copy"><p class="eyebrow">YEONHWI UNIVERSE · 燕輝國</p><h2>연휘국 세계관</h2><p>왕실, 가문, 관청과 여러 시대의 이야기들이 이어지는 하나의 세계.</p><span class="world-action">세계관 열람 및 연결 작품 보기</span></div><div class="world-banner-art" role="img" aria-label="정명전의 창작 외관"></div></a></div>
+<div class="section-line"><h2>작품 둘러보기</h2><span id="homeWorkTotal">전체 1편</span></div>
+<div class="archive-grid" id="archiveGrid"></div><div class="common-directory" id="homeCommonDirectory"></div>
+</section>
+<section id="world" class="page" hidden>
+<div class="world-hero"><a href="#home" class="back">〈 작품 목록</a><div class="world-hero-copy"><p class="eyebrow">YEONHWI UNIVERSE</p><h1>연휘국 <small>燕輝國</small></h1><p class="hero-quote">한 나라, 여러 시대, 이어지는 인연.</p><p class="lead">조선풍 가상 왕조를 무대로 펼쳐지는 Bin_2yam의 장기 세계관 프로젝트.</p><div class="world-stats"><div><strong id="worldWorkCount">1</strong><span>연결 작품</span></div><div><strong>20</strong><span>등록 가문</span></div><div><strong>34</strong><span>궁궐·관청 기록</span></div></div></div><div class="world-hero-art"><a class="world-feature" href="#work/map" aria-label="궁궐 전도 및 장소별 외관 열람"><div class="place-photo" style="--sheet:url('assets/palace-art-1.webp');--pos:0% 0%" role="img" aria-label="정명전 창작 외관"></div><div class="world-feature-caption"><strong>정명전 · 正明殿</strong><span>궁궐 전도 및 장소별 외관 열람</span></div></a></div></div>
+<div class="work-nav world-nav" aria-label="연휘국 세계관 메뉴"><button data-world-tab="works">플롯 · 연결 작품</button><button data-world-tab="lore">세계관 도감</button><button data-world-tab="houses">가문 도감</button><button data-world-tab="government">관제·관직</button><button data-world-tab="characters">인물록</button><button data-world-tab="geography">국토 지도</button><button data-world-tab="history">통합 연대기</button><button data-world-tab="updates">새 소식</button></div>
+<div class="work-content">
+<section id="world-works" class="world-tab"><div class="section-head"><p class="eyebrow">連作 · CONNECTED STORIES</p><h2>연결 작품 안내</h2><p>작품별 인물·장소·설정과 공통 도감을 한곳에서 찾아보세요.</p></div><div class="world-works-grid" id="worldWorks"></div><div class="common-directory" id="worldCommonDirectory"></div><div class="plot-links redundant-work-links"><a href="#work/characters">등장인물 및 관계</a><a href="#work/episodes">중전 편 에피소드</a><a href="#academy/martial">천월학궁 무학원편 · 미공개</a><a href="#work/map">이야기 속 궁궐</a><a href="#world/history">통합 연대기</a></div></section>
+<section id="world-lore" class="world-tab" hidden><div class="section-head"><p class="eyebrow">燕輝國 · 世界觀圖鑑</p><h2>세계관 도감</h2><p>현재 공개된 설정과 앞으로 확장할 설정을 구분해 기록합니다.</p></div><div class="family-heading"><h3>연휘국 가문 문장</h3><p>왕실과 칠대명문, 열두 유력가문의 상징과 가풍.</p></div>
+<div class="family-showcase" id="familyShowcase"></div><a class="house-directory-link" href="#world/houses">王室 · 七大名門 · 有力家門 — 20개 가문 전체 도감 열람</a>
+<div class="lore-grid">
+<details class="lore-card"><summary><span class="lore-mark">國</span><div><h3>국가와 사회</h3><span class="lore-status">기존 설정</span></div><span class="plus">+</span></summary><div class="lore-body"><p>조선을 모티브로 한 가상의 동양 왕조. 유교적 질서와 신분제, 예법을 중시하며 국왕과 사대부가 나라를 이끌어간다. 왕실 혼인은 정치적 이해와 가문의 명예를 우선한다.</p><a class="outline" href="#work/overview">기존 세계관 상세 열람</a></div></details>
+<details class="lore-card"><summary><span class="lore-mark">王</span><div><h3>왕실과 계보</h3><span class="lore-status">기존 설정 · 추가 예정</span></div><span class="plus">+</span></summary><div class="lore-body"><p>천율 이씨 왕실. 제9대 국왕과 선왕의 적차남 청헌대군 이연겸이 등장하며, 혜정중전 한옥련은 국왕의 정비다. 건국 203년, 제9대 국왕 재위 2년을 현재 시점으로 삼는다. 선대 왕들의 세부 계보는 미정이다.</p><a class="outline" href="#work/characters">왕실 인물록 및 관계도</a></div></details>
+<details class="lore-card"><summary><span class="lore-mark">家</span><div><h3>가문과 세력</h3><span class="lore-status">왕실 1 · 칠대명문 7 · 유력가문 12</span></div><span class="plus">+</span></summary><div class="lore-body"><h4>천율 이씨 · 天栗 李氏</h4><p>연휘국 왕실. 황금 용을 상징으로 삼는다.</p><h4>청원 한씨 · 淸原 韓氏</h4><p>학문과 예법을 중시하고 문신과 학자를 배출한 사대부 가문. 모란을 상징으로 삼는다.</p><a class="outline" href="#world/houses">전체 가문 기록 열람</a></div></details>
+<details class="lore-card"><summary><span class="lore-mark">官</span><div><h3>관청과 관직</h3><span class="lore-status">34개 전각·관청</span></div><span class="plus">+</span></summary><div class="lore-body"><p>기존 13개 관청에 중앙 육부와 독립기관 8개를 포함한 총 27개 관청·기관, 그리고 왕실 전각 및 장소 7곳의 기록을 열람한다.</p><a class="outline" href="#work/gazetteer">관청 도감 열람</a> <a class="outline" href="#world/government">관직·품계 열람</a> <a class="outline" href="#world/government/gallery">관직 그림 도감</a></div></details>
+<details class="lore-card"><summary><span class="lore-mark">地</span><div><h3>지리와 궁궐</h3><span class="lore-status">팔주삼경 · 궁궐 전도</span></div><span class="plus">+</span></summary><div class="lore-body"><p>정명전, 청연당, 화영전, 연화원과 운서궁 등 현재 작품의 주요 공간이 기록되어 있다. 새 국토는 팔주삼경의 초승달형 비대칭 반도를 기반으로 한다.</p><a class="outline" href="#world/geography">국토 지도 열람</a> <a class="outline" href="#work/map">궁궐 전도 열람</a></div></details>
+<details class="lore-card"><summary><span class="lore-mark">武</span><div><h3>군사와 국방</h3><span class="lore-status">부분 설정</span></div><span class="plus">+</span></summary><div class="lore-body"><p>왕실과 궁궐의 경비는 호위부가 맡는다. 국가 전체의 군정부와 군기원, 무관 관직이 등재되었다. 세부 군영과 장수 설정은 추후 확정한다.</p><a class="outline" href="#work/gazetteer/15">호위부 기록 열람</a></div></details>
+<details class="lore-card"><summary><span class="lore-mark">禮</span><div><h3>풍습과 복식</h3><span class="lore-status">부분 설정</span></div><span class="plus">+</span></summary><div class="lore-body"><p>왕실 연회, 혼례, 탄신일 등 기존 작품에 등장하는 궁중 의례가 있다. 금의원은 왕실 복식과 장신구를 관리한다. 세부 복식 규정과 민간 풍습은 추가 예정.</p><a class="outline" href="#work/gazetteer/9">금의원 기록 열람</a></div></details>
+<details class="lore-card"><summary><span class="lore-mark">史</span><div><h3>건국과 역사</h3><span class="lore-status">건국 203년</span></div><span class="plus">+</span></summary><div class="lore-body"><p>현재 건국 203년, 제9대 국왕 재위 2년. 역대 군주와 개별 연호 및 세부 왕조사는 추가 예정이며, 확인된 사건을 통합 연대기에 기록한다.</p><a class="outline" href="#world/history">통합 연대기 열람</a></div></details>
+</div></section>
+<section id="world-houses" class="world-tab" hidden><div class="section-head"><p class="eyebrow">王室 · 七大名門 · 有力家門</p><h2>연휘국 가문 도감</h2><p>혈통과 혼맥, 공훈과 학문, 시대를 움직이는 스무 가문의 이야기.</p></div><div id="houseArchive"></div></section>
+<section id="world-government" class="world-tab" hidden><div class="section-head"><p class="eyebrow">官制 · 品階 · 職官</p><h2>연휘국 관제와 관직</h2><p>국왕과 조정, 중앙 육부, 지방 관료와 전문기관. 글과 그림으로 관직과 품계의 관계를 살펴보세요.</p></div><div id="governmentArchive"></div></section>
+<section id="world-history" class="world-tab" hidden><div class="section-head"><p class="eyebrow">燕輝國 · 年代記</p><h2>통합 연대기</h2><p>공개된 연휘국의 역사와 작품 기록.</p></div>
+<div class="world-history"><article class="history-period"><div class="history-dot"></div><div><span class="lore-status">건국</span><h3>왕조의 성립</h3><p>왕조 건국 이후 이어지는 역사. 선대 왕의 세부 역사는 미정.</p></div></article><article class="history-period"><div class="history-dot"></div><div><span class="lore-status">선왕 재위기</span><h3>왕실 후원의 인연</h3><p>한옥련과 청헌대군 이연겸이 어린 시절부터 인연을 쌓는다.</p><a href="#work/overview">관련 작품 기록</a></div></article><article class="history-period"><div class="history-dot"></div><div><span class="lore-status">왕위 교체기</span><h3>선왕의 승하와 국혼</h3><p>새 국왕이 즉위하고 한옥련이 중전으로 간택된다.</p><a href="#work/overview">관련 작품 기록</a></div></article><article class="history-period"><div class="history-dot"></div><div><span class="lore-status">건국 203년 · 재위 2년 · 국혼 1년 후</span><h3>내 아우를 사랑했던 중전</h3><p>궁중 연작의 주요 시점. 인물 관계의 세부 이후 행보는 미정.</p><a href="#work">작품 열람</a></div></article><article class="history-period"><div class="history-dot"></div><div><span class="lore-status">미공개</span><h3>천월학궁 - 무학원편</h3><p>작품 공개 이후 연대기 기록이 공개됩니다.</p><a href="#academy/martial">공개 예정 작품</a></div></article></div></section>
+<section id="world-characters" class="world-tab" hidden><div class="section-head"><p class="eyebrow">人物錄 · CHARACTERS</p><h2>연휘국의 인물들</h2><p>가문과 왕실, 이어지는 인연을 따라 인물들의 기록을 살펴보세요.</p></div><div id="worldPeople"></div><div class="academy-crosslink"><h3>천월학궁 - 무학원편 인물록</h3><p>미공개 · 작품 공개 이후 열람</p><a class="outline" href="#academy/characters">인물록 · 미공개</a></div><div class="plot-links"><a href="#work/characters">작품별 인물 관계</a><a href="#world/lore">가문 문장과 가풍</a><a href="#world/works">연결 작품</a></div></section>
+<section id="world-geography" class="world-tab" hidden><div class="section-head"><p class="eyebrow">八州三京 · 國土圖鑑</p><h2>팔주삼경</h2><p>초승달형 반도와 여덟 지방, 세 경. 지도나 지역 이름을 누르면 명소, 풍경, 생활상을 담은 지역 도감이 열립니다.</p></div><div class="atlas-toolbar"><div role="group" aria-label="지도 유형"><button class="atlas-switch selected" data-atlas-mode="map" aria-pressed="true">왕실 행정 지도</button><button class="atlas-switch" data-atlas-mode="terrain" aria-pressed="false">위성 조감도</button></div><button class="outline" id="atlasZoom">지도 크게 보기</button></div><div class="atlas-layout"><div class="atlas-map-frame"><img id="atlasImage" src="assets/national-map.png" alt="해월국 팔주삼경전도"><div id="atlasPins"></div></div><aside class="atlas-sidebar"><div id="atlasDetail" aria-live="polite"></div><div class="atlas-index"><h3>삼경 · 三京</h3><div id="capitalList" class="region-buttons"></div><h3>팔주 · 八州</h3><div id="provinceList" class="region-buttons"></div></div></aside></div><section class="national-directory" id="nationalDirectory"><div class="directory-heading"><div><p class="eyebrow">鄕土錄 · LOCAL ATLAS</p><h3>팔주삼경 향토 도감</h3><p>전국의 고을, 마을, 즐길거리와 물산을 한곳에서 찾고 각 지역의 상세 기록을 열람하세요.</p></div><div class="directory-counts"><span><strong>44</strong> 고을·마을</span><span><strong>44</strong> 즐길거리</span><span><strong>44</strong> 특산품</span></div></div><div class="directory-controls"><label><span>기록 검색</span><input type="search" id="localSearch" placeholder="예: 비단, 온천, 나루" autocomplete="off"></label><label><span>지역</span><select id="localRegion"><option value="all">팔주삼경 전체</option></select></label><div id="localCategories" class="directory-filters" aria-label="기록 분류"></div></div><p id="localResultCount" class="directory-result-count" aria-live="polite"></p><div id="localResults" class="directory-results"></div><button id="localMore" class="outline directory-more" type="button">더 많은 기록 보기</button></section><div class="atlas-note"><p>지역의 명소·생활상은 기존 지리 설정을 바탕으로 확장한 창작 설정 초안입니다.</p><p>원본 전도에는 ‘해월국’이라는 국호가 표기되어 있습니다. 기존 연휘국 프로젝트의 명칭은 유지하고, 새 지도와 지역 설정을 그대로 수록했습니다.</p><a class="outline" href="#work/map">궁궐 전도 및 관청</a></div></section>
+<section id="world-updates" class="world-tab" hidden><div class="section-head"><p class="eyebrow">記錄 · CHRONICLE</p><h2>새 소식</h2><p>연휘국 세계관의 변경 기록.</p></div><div class="updates-list"><article><time datetime="2026-12-29">2026.12.29</time><h3>천월학궁 - 무학원편 · 공개 예정</h3><p>작품의 관련 기록은 공개일까지 미공개 처리됩니다.</p><a href="#academy/martial">공개 예정 작품</a></article><article><time datetime="2026-12-28">2026.12.28</time><h3>관제 및 관직 도감 · 궁궐 확장 전도</h3><p>중앙 육부와 독립 전문기관을 포함한 34개 시설을 등재하고, 관료 품계와 문·무·지방 관직 체계를 추가했습니다.</p><a href="#world/government">관제·관직 열람</a></article><article><time datetime="2026-12-28">2026.12.28</time><h3>왕실과 칠대명문 · 가문 설정집</h3><p>왕실 1개, 칠대명문 7개, 유력가문 12개, 상징과 가풍, 세력 분포 및 가문 간 관계가 등재되었습니다.</p><a href="#world/houses">가문 도감 열람</a></article><article><time datetime="2026-12-28">2026.12.28</time><h3>팔주삼경 향토 도감</h3><p>전국 44곳의 고을·마을, 44가지 즐길거리와 44가지 특산품 및 지역별 유람 경로가 새로 추가되었습니다.</p><a href="#world/geography">향토 기록 검색</a></article><article><time datetime="2026-12-28">2026.12.28</time><h3>팔주삼경 지역 도감 확장</h3><p>11개 지역의 명소 33곳, 창작 풍경 일러스트와 지역별 지형·문화·교역 기록을 추가했습니다.</p><a href="#world/geography">지역 도감 열람</a></article><article><time datetime="2026-12-28">2026.12.28</time><h3>팔주삼경과 초승달 반도</h3><p>전국 행정 지도, 항공 조감도, 지역별 지명과 중심 성·군·현 기록을 추가했습니다.</p><a href="#world/geography">국토 도감 열람</a></article><article><time datetime="2026-12-28">2026.12.28</time><h3>왕실 인물록 및 연대기 개정</h3><p>청헌대군 이연겸, 제9대 국왕 이연성·이연정, 건국 203년 및 재위 2년 기준을 반영했습니다.</p><a href="#world/characters">인물록</a> · <a href="#world/history">연대기</a></article><article><time datetime="2026-12-27">2026.12.27</time><h3>궁궐 도감과 가문 문장</h3><p>계절별 궁궐 외관 및 34곳의 상세 기록, 가문의 휘장을 열람할 수 있습니다.</p><a href="#work/gazetteer">관청 도감</a> · <a href="#world/lore">가문 기록</a></article></div></section>
+</div></section>
+<section id="academy" class="page academy-page" hidden>
+<header class="academy-hero"><div class="academy-hero-inner"><a href="#world/works" class="academy-back">〈 연휘국 연결 작품</a><p class="academy-kicker">天月學宮</p><h1>천월학궁 <small>다섯 학원, 일곱 자리</small></h1><p class="academy-hero-quote">왕실이 세운 최고 인재의 배움터</p><div class="academy-tags"><span>왕실 교육기관</span><span>다섯 학원</span></div></div></header>
+<nav class="work-nav academy-nav school-nav" aria-label="천월학궁 학원 선택"><button data-school-tab="hub">학궁 전체</button><button data-school-tab="martial">무학원</button><button data-school-tab="literature">문학원</button><button data-school-tab="medicine">의학원</button><button data-school-tab="inquiry">격물원</button><button data-school-tab="arts">예학원</button></nav>
+<div class="academy-secondary" id="academySecondary"><nav aria-label="무학원 기록"><a href="#academy/martial" data-academy-tab="overview">작품 소개 · 미공개</a><a href="#academy/characters" data-academy-tab="characters">인물록 · 미공개</a><a href="#academy/places" data-academy-tab="places">풍경 갤러리 · 미공개</a><a href="#academy/episodes" data-academy-tab="episodes">에피소드 · 미공개</a></nav><a class="academy-common-btn" href="#academy/system">공통 입궁·칠석 제도</a></div>
+<div class="work-content academy-content" id="academyContent"></div>
+</section>
+<section id="work" class="page" hidden>
+<div class="work-hero has-queen-motion"><a href="#world/works" class="back">〈 연휘국 연결 작품</a><div class="hero-inner"><p class="eyebrow gold">燕輝國 · 王室記錄</p><h1>내 아우를 <br>사랑했던 중전</h1><p class="hero-quote">부부의 연은 맺었으나,<br>마음의 연은 맺지 못하였다.</p><div class="tags"><span>가상 조선풍</span><span>궁중 로맨스</span><span>정략혼</span><span>애증</span></div></div><div class="queen-motion-poster"><video class="queen-motion-video" muted loop autoplay playsinline preload="none" poster="assets/queen-motion-poster.webp" aria-label="한옥련 모션 표지" data-motion-src="assets/queen-motion.mp4"></video></div></div>
+<div class="work-nav" aria-label="작품 내 메뉴"><button data-tab="overview">세계관</button><button data-tab="characters">인물록</button><button data-tab="map">궁궐 전도</button><button data-tab="gazetteer">관청 도감</button><button data-tab="episodes">에피소드</button></div>
+<div class="work-content">
+<section class="tab" id="overview">
+<div class="section-head"><p class="eyebrow">燕輝國</p><h2>연휘국의 이야기</h2></div>
+<div class="prose-columns"><article class="prose"><h3>왕실과 사대부의 나라</h3><p>연휘국은 건국 203년, 제9대 국왕 재위 2년을 현재 시점으로 하는 왕조로, 조선을 모티브로 한 가상의 동양 왕조. 유교적 질서와 신분제, 예법을 중시하며 국왕과 사대부 가문을 중심으로 국가를 이끌어간다. 왕실의 혼인은 개인의 연정보다 가문의 명예와 정치적 이해관계가 우선된다.</p><h3>이어지지 못한 인연</h3><p>청원 한씨 가문의 장녀 한옥련과 청헌대군 이연겸는 어린 시절부터 함께 시를 읽고 후원을 거닐었다. 혼인을 약속할 듯 각별했던 두 사람은 선왕의 승하와 새로운 국왕의 즉위로 갈라졌다. 왕실의 안정과 가문의 결속을 위해 옥련은 중전으로 간택되었다.</p><h3>혼례로부터 한 해</h3><p>혜정중전 한옥련은 국모의 책무를 충실히 이행하지만 국왕에게 사적인 애정을 먼저 드러내지 않는다. 청헌대군 또한 형의 아내가 된 옛 연인에게 예를 갖춘다. 과거의 연정은 이미 있었던 사실이지만, 현재의 마음과 앞으로의 관계는 아직 정해지지 않았다.</p></article><aside class="family-list" id="overviewFamilies"></aside></div>
+<div class="section-line"><h3>인연의 기록</h3></div><div class="timeline"><div><span>과거</span><p>한옥련과 이연겸, 왕실의 후원에서 연정을 키우다.</p></div><div><span>선왕 승하</span><p>새 국왕의 즉위와 한옥련의 중전 간택.</p></div><div><span>국혼</span><p>한옥련이 국왕의 정비가 되다.</p></div><div><span>현재</span><p>국혼 1년. 소원한 부부와 예를 갖추는 옛 연인.</p></div></div>
+</section>
+<section class="tab" id="characters" hidden><div class="section-head"><p class="eyebrow">王室 人物錄</p><h2>왕실 인물록</h2></div>
+<div class="character-grid"><article class="person"><span class="person-symbol peony">蓮</span><div class="person-label">혜정중전 · 惠貞中殿</div><h3>한옥련 <small>韓玉蓮</small></h3><p class="person-summary">단아하고 고고한 국모. 책무에는 충실하나, 누구에게도 마음을 쉽게 내어주지 않는다.</p><dl><dt>본관</dt><dd>청원 한씨</dd><dt>휘호</dt><dd>혜정</dd><dt>연령</dt><dd>24세</dd><dt>신장</dt><dd>167cm</dd><dt>가계</dt><dd>청원부원군 한문겸의 적장녀</dd><dt>거처</dt><dd>화영전</dd><dt>기호</dt><dd>서예, 시문, 연꽃, 다도</dd></dl><p class="person-quote">전하께 충심을 다하는 것과 연정을 품는 것은 별개의 일이옵니다.</p></article><article class="person"><span class="person-symbol crane">雲</span><div class="person-label">청헌대군 · 淸憲大君</div><h3>이연겸 <small>李延謙</small></h3><p class="person-summary">온화하고 품위 있는 왕실 종친. 옛 연정을 뒤로하고 왕실의 예와 형제의 도리를 지킨다.</p><dl><dt>본관</dt><dd>천율 이씨</dd><dt>자 / 호</dt><dd>경윤(景潤) / 운재(雲齋)</dd><dt>연령</dt><dd>25세</dd><dt>신장</dt><dd>185cm</dd><dt>가계</dt><dd>선왕의 적차남, 국왕의 친아우</dd><dt>거처</dt><dd>운서궁</dd><dt>기호</dt><dd>시문, 묵화, 궁술, 차</dd></dl><p class="person-quote">중전마마께서도 부디 강녕하시옵소서.</p></article></div>
+<div class="section-line"><h3>제9대 국왕 · 플레이어</h3></div><div class="sovereign-grid"><article class="sovereign"><p class="eyebrow">남성 국왕 · 천율 이씨</p><h3>이연성 <small>李延成</small></h3><p>건국 203년 · 재위 2년</p><p>한옥련의 국혼 상대이자 청헌대군의 손윗형제.</p><a href="#work/overview">관련 이야기</a></article><article class="sovereign"><p class="eyebrow">여성 국왕 · 천율 이씨</p><h3>이연정 <small>李延貞</small></h3><p>건국 203년 · 재위 2년</p><p>여성 플레이어 선택 시의 국왕 이름. 관계와 성격은 플레이 설정을 따른다.</p><a href="#work/overview">관련 이야기</a></article></div>
+<div class="section-line"><h3>세 사람의 관계</h3></div><div class="relation-graph"><div class="relation-king"><a href="#work/overview"><span>國王</span><strong>제9대 국왕</strong></a></div><div class="relation-edges"><span>국혼 · 부부</span><span>왕실 · 형제</span></div><div class="relation-pair"><a href="#work/gazetteer/2"><span>惠貞中殿</span><strong>한옥련</strong><small>화영전</small></a><div class="relation-past">과거의 연정</div><a href="#work/gazetteer/5"><span>淸憲大君</span><strong>이연겸</strong><small>운서궁</small></a></div></div><p class="caption">국왕의 성격과 혼인에 대한 개인적인 감정은 독자의 선택에 맡겨진다.</p></section>
+<section class="tab" id="map" hidden><div class="section-head"><p class="eyebrow">宮闕 全圖</p><h2>궁궐과 관청</h2><p>지도 위의 명패를 누르면 외관과 역할을 확인할 수 있습니다. 아래 외관 갤러리에서는 장소별 상세 기록을 열람하세요.</p></div>
+<div class="map-layout"><div class="map-area"><div class="map-canvas" id="mapCanvas"><img src="assets/palace-expanded.png" alt="연휘국 궁궐 및 관청 전도"><div id="mapPins"></div></div><button class="outline" data-zoom="assets/palace-expanded.png" data-alt="연휘국 궁궐 및 관청 전도">지도 크게 보기</button></div><aside class="map-detail" id="mapDetail" aria-live="polite"></aside></div>
+<div class="section-line place-heading"><h3>궁궐·관청 외관</h3><span>장소를 선택해 자세히 보기</span></div><div class="map-filter" id="mapFilter"></div><div class="place-grid" id="placeGrid"></div><p class="caption">연휘국의 관청 및 배치는 창작 설정이다. 확장판에는 기존 20곳과 중앙 육부 6곳이 표시된다. 독립기관 8곳은 수도 내 별도 시설로, 정확한 배치는 추후 확정된다. <a href="#world/government">관제·관직 도감</a></p></section>
+<section class="tab" id="gazetteer" hidden>
+<div class="section-head"><p class="eyebrow">燕輝國 · 官署錄</p><h2>관청 도감</h2><p>27개 관청·기관과 7개 왕실 장소의 역할, 최고 관직, 품계와 연관 시설을 열람하세요.</p></div>
+<div class="gov-record-quick"><strong>기관과 관직의 전체 구조를 확인하려면</strong><a href="#world/government/structure">관제·관직</a><a href="#world/government/offices">관청 일람</a><a href="#world/government/gallery">그림 도감</a></div><div class="record-controls"><label class="record-search"><span>명칭 또는 업무 검색</span><input id="recordSearch" type="search" placeholder="예: 승명원, 왕명, 의료" autocomplete="off"></label><div id="recordFilters" class="map-filter" aria-label="기관 분류"></div></div>
+<div class="record-layout"><aside class="record-index" aria-label="기관 목록"><p id="recordCount" class="record-count" aria-live="polite"></p><div id="recordList"></div></aside><article id="recordDetail" class="record-detail" aria-live="polite"></article></div>
+<p class="caption">외관은 연휘국을 위해 창작한 조선풍 궁궐 배경 일러스트입니다. 계절과 날씨는 각 장소를 표현하는 장면 연출입니다. 세부 관직과 직무는 실제 조선의 관제를 그대로 재현하지 않습니다.</p>
+</section>
+<section class="tab" id="episodes" hidden><div class="section-head"><p class="eyebrow">王室 日記</p><h2>에피소드</h2><p>서로 다른 계절과 장소에서 시작되는 이야기.</p></div><div class="episode-list" id="episodeList"></div></section>
+<a class="world-return" href="#world"><span>燕輝國 · YEONHWI UNIVERSE</span><strong>연휘국 세계관 및 연결 작품</strong></a>
+</div>
+</section>
+</main><dialog id="royalMenu" class="royal-drawer" aria-labelledby="royalMenuTitle">
+<div class="royal-dialog-head"><h2 id="royalMenuTitle">연휘국의 기록</h2><button type="button" data-royal-close="royalMenu" aria-label="메뉴 닫기">×</button></div>
+<div class="royal-drawer-content"><nav aria-label="연휘국 전체 메뉴">
+<div><h3>연휘국</h3><a href="#intro">왕도의 입구</a><a href="#world/lore">세계관 도감</a><a href="#world/characters">인물록</a><a href="#world/houses">가문 도감</a><a href="#world/government/structure">관제·관직</a><a href="#work/gazetteer">관청 도감</a><a href="#world/geography">팔주삼경 지도</a><a href="#world/history">통합 연대기</a><a href="#world/updates">새 소식</a></div>
+<div><h3>연결 작품</h3><a href="#home">전체 작품 목록</a><a href="#work/overview">내 아우를 사랑했던 중전</a><a href="#work/characters">왕실 인물 및 관계도</a><a href="#work/map">궁궐 전도</a><a href="#work/episodes">에피소드</a><h3>천월학궁</h3><a href="#academy">학궁 안내</a><a href="#academy/martial">무학원</a><a href="#academy/literature">문학원</a><a href="#academy/medicine">의학원</a><a href="#academy/inquiry">격물원</a><a href="#academy/arts">예학원</a></div>
+</nav></div></dialog>
+<dialog id="royalPersonDialog" class="royal-person-dialog" aria-labelledby="royalPersonTitle"><div class="royal-dialog-head"><h2 id="royalPersonTitle">인물 기록</h2><button type="button" data-royal-close="royalPersonDialog" aria-label="인물 기록 닫기">×</button></div><div id="royalPersonBody"></div></dialog><dialog id="houseDialog" class="house-dialog" aria-labelledby="houseDialogTitle"><div class="house-dialog-top"><strong>家門錄 · 가문 기록</strong><button id="houseClose" type="button" aria-label="가문 기록 닫기">×</button></div><div id="houseDialogBody"></div></dialog>
+<dialog id="regionDialog" class="region-dialog" aria-labelledby="regionDialogTitle"><div class="region-dialog-bar"><button id="regionBack" type="button">국토 지도</button><span id="regionDialogWhere"></span><button id="regionClose" aria-label="지역 도감 닫기" type="button">×</button></div><div id="regionDialogBody"></div></dialog>
+<dialog id="regionPhotoDialog" class="region-photo-dialog" aria-labelledby="regionPhotoTitle"><div class="region-dialog-bar"><span id="regionPhotoTitle"></span><button id="regionPhotoClose" aria-label="명소 이미지 닫기" type="button">×</button></div><div id="regionPhotoArt" class="region-art"></div><p id="regionPhotoCaption"></p></dialog>
+<footer><div><span class="footer-mark">B.</span> <strong>@Bin_2yam</strong><p>창작 세계관 아카이브</p></div><span>© Bin_2yam</span></footer>
+<dialog id="lightbox"><div class="modal-head"><span id="modalTitle"></span><button id="closeModal" aria-label="닫기">×</button></div><div class="modal-img"><img id="modalImage" alt=""></div></dialog><div class="toast" id="toast" role="status" hidden>주소를 복사했어.</div>
+<dialog id="photoDialog"><div class="modal-head"><span id="photoTitle"></span><button id="photoClose" aria-label="닫기">×</button></div><div id="photoLarge"></div><p class="photo-note">연휘국 창작 궁궐 배경 일러스트</p></dialog><div class="music-player" id="musicPlayer" aria-label="배경음악"><button id="musicToggle" class="music-toggle" aria-pressed="false" aria-label="배경음악 재생"><span id="musicSymbol" aria-hidden="true">♫</span></button><div class="music-info"><span>연휘국 · OST</span><small id="musicStatus" aria-live="polite">음악 자동재생</small></div><input id="musicVolume" type="range" min="0" max="100" value="45" aria-label="배경음악 음량"><span id="musicVolumeValue">45</span></div><audio id="ost" src="assets/yeonhwi-ost.mp3" loop preload="auto"></audio><script src="records.js"></script><script src="government-data.js?v=20"></script><script src="app.js?v=16"></script><script src="academy.js?v=20"></script><script src="government.js?v=20"></script><script src="region-details.js?v=5"></script><script src="settlement-data.js?v=6"></script><script src="universe.js?v=6"></script><script src="cinematic.js?v=4"></script>
+<script src="scenes.js?v=9"></script><script src="house-data.js?v=7"></script><script src="houses.js?v=16"></script><script src="navigation.js?v=20"></script>
+<script src="queen-motion.js?v=1"></script><script src="royal-renewal.js?v=19"></script><script src="royal-entrance.js?v=1"></script></body></html>

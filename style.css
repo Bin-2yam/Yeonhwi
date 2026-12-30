@@ -283,3 +283,49 @@ html[lang=ja] .localized-art .art-label{font-family:"Noto Serif CJK JP","Yu Minc
 .update-list strong{font-size:16px;color:#dbc49e}
 .update-list p{margin:7px 0 0;font-size:15px;line-height:1.75}
 .update-links{display:flex;flex-wrap:wrap;gap:10px}
+
+/* Royal costume gallery: a static exhibition with accessible, paired detail markers. */
+.costume-gallery{min-width:0;color:var(--text);font-size:1rem}
+.costume-heading{padding:22px 0 18px;border-top:1px solid #8e775359}
+.costume-heading h2{margin:8px 0 12px!important;font-size:clamp(2rem,4vw,2.9rem)!important}
+.costume-heading h3{font:500 clamp(1.25rem,2vw,1.65rem)/1.4 var(--serif);color:#e4c798;margin:0 0 10px}
+.costume-heading p,.costume-focus-title p,.costume-instruction,.costume-choice-note,.costume-museum-note{line-height:1.75;color:#c3bdb2;margin:0}
+.costume-roster{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.costume-selector{display:flex;min-width:0;flex-direction:column;text-align:left;padding:0;background:#111816;border:1px solid #554a38;color:var(--text);overflow:hidden}
+.costume-selector:hover,.costume-selector[aria-pressed="true"]{border-color:#e4c184;box-shadow:inset 0 0 0 1px #e4c18455,0 0 24px #d8ab4b14}
+.costume-selector[aria-pressed="true"] .costume-card-label{background:#302617}
+.costume-crop{display:block;position:relative;overflow:hidden;width:100%;background:#17130c;isolation:isolate}
+.costume-crop img{position:absolute;display:block;height:auto;max-width:none!important;max-height:none;object-fit:initial;pointer-events:none;user-select:none}
+.costume-card-label{display:flex;flex-direction:column;gap:5px;padding:12px 11px;flex:1;min-height:100px;word-break:normal;overflow-wrap:anywhere}
+.costume-card-label small{font-size:.82rem;color:var(--gold)}
+.costume-card-label strong{font:600 clamp(1.05rem,1.8vw,1.35rem)/1.25 var(--serif)}
+.costume-card-label>span{font-size:.84rem;color:#bdb6a8;line-height:1.35}
+.costume-choice-note{font-size:.88rem;padding:13px 0 25px;color:#bbae97}
+#costume-detail{scroll-margin-top:1.3rem}
+.costume-focus{border:1px solid #65543b;background:linear-gradient(135deg,#1c211e,#101817 55%);padding:clamp(14px,2.3vw,25px)}
+.costume-focus-title{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;padding-bottom:20px;border-bottom:1px solid #74604459;margin-bottom:20px}
+.costume-focus-title h3{font:500 clamp(1.55rem,3vw,2.15rem)/1.25 var(--serif);margin:9px 0;overflow-wrap:anywhere}
+.costume-focus-title p{font-size:1rem;max-width:620px}
+.costume-focus-title .textlink{flex-shrink:0;margin-top:5px;font-size:.9rem;white-space:nowrap}
+.costume-detail-grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(16px,2.2vw,28px);align-items:start}
+.costume-display{position:relative;border:1px solid #a58a577a;max-width:440px;width:100%;margin:0 auto}
+.costume-hotspot{position:absolute;top:var(--py);left:var(--px);transform:translate(-50%,-50%);border:1px solid #e9cd96;background:#111c1bf2;color:#fff1d5;display:grid;place-items:center;font-size:.88rem;font-weight:700;border-radius:50%;width:35px;height:35px;box-shadow:0 0 0 3px #0a1111a8,0 0 15px #0b0d0b90;touch-action:manipulation}
+.costume-hotspot[aria-pressed="true"]{background:#e7c68a;color:#1c150c;box-shadow:0 0 0 4px #1d160aa6,0 0 16px #ffd98aab}
+.costume-information h4{font:500 1.5rem var(--serif);margin:0 0 9px;color:#f3e2c6}
+.costume-instruction{font-size:.94rem;margin-bottom:14px}
+.costume-point-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}
+.costume-point-list button{min-height:49px;text-align:left;padding:9px;display:flex;gap:8px;align-items:flex-start;color:#e6dfd2;background:#101818;border:1px solid #5a5141;font-size:.95rem;line-height:1.4;overflow-wrap:anywhere;word-break:normal}
+.costume-point-list button span{color:#c7a76c;flex-shrink:0;font-size:.8rem;padding-top:2px}
+.costume-point-list button[aria-pressed="true"]{background:#3b2e1a;border-color:#d2b477;color:#fff1da}
+.costume-point-info{border:1px solid #8d7349;background:#101715;overflow:hidden;scroll-margin-top:1rem}
+.costume-detail-image{position:relative;max-width:100%;background:#17120c;border-top:1px solid #66543a}
+.costume-macro{max-height:none}
+.costume-explanation{padding:18px;min-height:0}
+.costume-explanation small{color:#cdb181;font-size:.85rem}
+.costume-explanation h3{font:500 1.45rem/1.35 var(--serif);margin:8px 0 10px;color:#f0e2c4}
+.costume-explanation p{font-size:1rem;color:#ded8cb;line-height:1.75;margin:0;word-break:normal}
+.costume-museum-note{margin:20px 0;font-size:.9rem;color:#bcac94}
+@media(min-width:1100px){.archive-strip .archive-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:850px){.costume-roster{gap:8px}.costume-detail-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}.costume-card-label{padding:10px 8px}.costume-point-list{grid-template-columns:1fr}.costume-focus-title{flex-direction:column;gap:7px}}
+@media(max-width:690px){.costume-roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.costume-detail-grid{grid-template-columns:1fr}.costume-display{max-width:360px}.costume-point-list{grid-template-columns:1fr 1fr}.costume-hotspot{width:36px;height:36px}.costume-focus-title h3{font-size:1.55rem}.costume-card-label{min-height:87px}.costume-choice-note{padding-bottom:18px}}
+@media(prefers-reduced-motion:reduce){.costume-gallery *{scroll-behavior:auto!important}}

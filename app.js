@@ -7,14 +7,14 @@ const img=(name,alt='',more='')=>'<img src="'+A+name+'" alt="'+esc(alt)+'" '+mor
 const link=(href,label,cls='')=>'<a href="#'+href+'" class="'+cls+'">'+label+'</a>';
 const plot=w=>{
  const motion=w.id==='court';
- const media=motion?'<video class="cover-motion" muted loop autoplay playsinline preload="auto" src="assets/queen-motion-fast.mp4" poster="assets/queen-motion-poster.webp" data-motion-src="assets/queen-motion-fast.mp4" aria-label="한옥련 모션 표지"></video>':img(w.image,w.title);
+ const media=motion?'<video class="cover-motion" muted loop playsinline preload="metadata" src="assets/queen-motion-fast.mp4" poster="assets/queen-motion-poster.webp" data-motion-src="assets/queen-motion-fast.mp4" aria-label="한옥련 모션 표지"></video>':img(w.image,w.title);
  return '<div class="plot-entry '+(motion?'motion-entry':'')+'"><a class="plot '+(w.id==='academy'?'locked':'')+'" href="#story/'+w.id+'"><div class="cover">'+media+'<span class="status">'+w.state+'</span></div><h3>'+w.title+'</h3><p>'+w.series+' · '+w.state+'</p></a>'+(motion?'<button type="button" class="cover-control" data-cover-play aria-label="모션 커버 처음부터 재생" title="모션 커버 다시 재생">↻ 재생</button>':'')+'</div>';
 };
 let motionObserver=null;
 const motionVisible=new Set();
 function syncCover(video){
  if(!video.isConnected)return;
- if(document.hidden||(!motionVisible.has(video)&&video.dataset.manual!=='true')){video.pause();return}
+ if(document.documentElement.classList.contains("royal-entry-active")||document.hidden||(!motionVisible.has(video)&&video.dataset.manual!=='true')){video.pause();return}
  video.muted=true; video.defaultMuted=true; video.loop=true;
  if(!video.getAttribute('src'))video.src=video.dataset.motionSrc;
  video.play().catch(()=>{}); // a real user gesture on "재생" always permits an explicit retry
@@ -24,7 +24,7 @@ function initCovers(){
  motionVisible.clear();
  const videos=[...document.querySelectorAll('.cover-motion')];
  videos.forEach(v=>{
-  v.muted=true;v.defaultMuted=true;v.autoplay=true;v.loop=true;
+  v.muted=true;v.defaultMuted=true;v.autoplay=false;v.loop=true;
   v.addEventListener('canplay',()=>syncCover(v));
   v.addEventListener('error',()=>{if(v.dataset.fallback!=='true'){v.dataset.fallback='true';v.src='assets/queen-motion.mp4';v.load();syncCover(v)}});
  });
@@ -37,6 +37,7 @@ function initCovers(){
  }else{videos.forEach(v=>{motionVisible.add(v);syncCover(v)})}
 }
 document.addEventListener('visibilitychange',()=>document.querySelectorAll('.cover-motion').forEach(syncCover));
+document.addEventListener('royal-entry:complete',()=>document.querySelectorAll('.cover-motion').forEach(syncCover));
 document.addEventListener('pointerdown',()=>document.querySelectorAll('.cover-motion').forEach(v=>{if(motionVisible.has(v)&&v.paused)syncCover(v)}),{passive:true,capture:true});
 const archiveCards=()=>exhibits.map(([id,hanja,name,asset])=>'<a class="exhibit" href="#archive/'+id+'">'+img(window.realmLanguage!=='ko'&&id==='map'?'national-terrain.png':window.realmLanguage!=='ko'&&id==='offices'?'government-art-0.webp':asset,name,'loading="lazy"')+'<div><small>'+hanja+'</small><h3>'+name+' ↗</h3></div></a>').join('');
 const heading=(en,kr,href,label)=>'<div class="section-head"><div><div class="kicker">'+en+'</div><h2>'+kr+'</h2></div>'+(href?link(href,label,'textlink'):'')+'</div>';
@@ -193,6 +194,6 @@ function news(){
  return '<div class="wrap page"><div class="kicker">CHRONICLE</div><h1>새 소식</h1><div class="news-list"><article class="museum-item update-entry"><div class="update-meta"><time datetime="2026-12-30">'+esc(n.date)+'</time><span>'+esc(n.type)+'</span></div><h3>'+esc(n.title)+'</h3><p>'+esc(n.intro)+'</p><ul class="update-list">'+n.items.map(([name,detail])=>'<li><strong>'+esc(name)+'</strong><p>'+esc(detail)+'</p></li>').join('')+'</ul><div class="update-links">'+link('archive/people',esc(n.people),'secondary')+link('archive/map',esc(n.maps),'secondary')+'</div></article><article class="museum-item"><small>공개 예정</small><h3>천월학궁</h3><p>개별 학원 설정은 작품 공개 전까지 비공개입니다.</p>'+link('story/academy','작품 안내 →','textlink')+'</article></div></div>'
 }
 function notFound(){return '<div class="wrap page"><h1>기록을 찾을 수 없습니다.</h1>'+link('home','홈으로','primary')+'</div>'}
-function render(scroll=true){let [page,...rest]=(location.hash.slice(1)==='intro'?'home':location.hash.slice(1)||'home').split('/');let selected=page==='story'?'works':page==='person'?'archive':page;document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===selected));app.innerHTML=page==='home'?home():page==='works'?worksPage():page==='story'?story(...rest):page==='archive'?archive(...rest):page==='person'?person(...rest):page==='news'?news():notFound();document.title=window.realmT('연휘국 燕輝國 | '+({home:'ROYAL REALM',works:'연작',story:'작품',archive:'기록관',person:'인물록',news:'새 소식'}[page]||'ROYAL REALM'));if(scroll)window.scrollTo({top:0,behavior:'instant'});initCovers();initPortraits();}
+function render(scroll=true){let [page,...rest]=(location.hash.slice(1)==='intro'?'home':location.hash.slice(1)||'home').split('/');let selected=page==='story'?'works':page==='person'?'archive':page;document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===selected));app.innerHTML=page==='home'?home():page==='works'?worksPage():page==='story'?story(...rest):page==='archive'?archive(...rest):page==='person'?person(...rest):page==='news'?news():notFound();document.title=window.realmT('연휘국 燕輝國 | '+({home:'ROYAL REALM',works:'연작',story:'작품',archive:'기록관',person:'인물록',news:'새 소식'}[page]||'ROYAL REALM'));if(scroll)window.scrollTo(0,0);initCovers();initPortraits();}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-cover-play')){const v=b.closest('.motion-entry').querySelector('.cover-motion');v.dataset.manual='true';v.muted=true;if(!v.getAttribute('src'))v.src=v.dataset.motionSrc;try{v.currentTime=0}catch{}v.play().catch(()=>{});return}if(b.hasAttribute('data-snow')){snowEnabled=!snowEnabled;const hero=document.getElementById('hero');hero.classList.toggle('snow-enabled',snowEnabled);b.setAttribute('aria-pressed',String(snowEnabled));b.textContent=snowEnabled?'❄ 눈 효과 끄기':'❄ 눈 효과 켜기'}else if(b.dataset.filter){filter=b.dataset.filter;render(false)}else if(b.dataset.image){document.getElementById('viewimage').classList.remove('native-size');document.getElementById('viewimage').innerHTML=window.realmArt(b.dataset.image,b.dataset.title,{eager:true});const zoomBtn=document.getElementById('viewzoom');zoomBtn.hidden=!document.getElementById('viewimage').querySelector('.localized-art');zoomBtn.setAttribute('aria-pressed','false');zoomBtn.textContent=window.realmT('원본 크기');document.getElementById('viewtitle').textContent=b.dataset.title;document.getElementById('viewer').showModal()}});
 document.getElementById('viewzoom').onclick=()=>{const z=document.getElementById('viewimage'),b=document.getElementById('viewzoom'),on=z.classList.toggle('native-size');b.setAttribute('aria-pressed',String(on));b.textContent=window.realmT(on?'화면 맞춤':'원본 크기');};document.getElementById('closeviewer').onclick=()=>document.getElementById('viewer').close();document.getElementById('viewer').addEventListener('click',e=>{if(e.target.id==='viewer')e.target.close()});document.addEventListener('input',e=>{if(e.target.id==='office-search')document.getElementById('offices').innerHTML=officeRows(e.target.value.trim())});window.addEventListener('hashchange',()=>render());render();

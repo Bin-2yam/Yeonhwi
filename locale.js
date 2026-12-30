@@ -5,7 +5,11 @@ const stored=()=>{try{return localStorage.getItem('yeonhwi-language')}catch{retu
 const requested=new URLSearchParams(location.search).get('lang');
 const detected=(navigator.languages||[navigator.language]).map(s=>String(s||'').split('-')[0]).find(s=>supported.includes(s));
 const language=supported.includes(requested)?requested:supported.includes(stored())?stored():detected||'ko';
+// The site's three built-in languages own translation. Browser translation
+// should not wrap or repeatedly rewrite our dynamically rendered archive.
 document.documentElement.lang=language;
+document.documentElement.translate=false;
+document.documentElement.classList.add('notranslate');
 const dict=window.realmTranslations?.[language]||{};
 const keys=Object.keys(dict).filter(s=>/[가-힣]/.test(s)).sort((a,b)=>b.length-a.length);
 const re=keys.length?new RegExp(keys.map(s=>s.replace(/[.*+?^$${}()|[\]\\]/g,'\\$&')).join('|'),'g'):null;
@@ -18,15 +22,40 @@ if(language!=='ko'){
 }
 const attrs=['aria-label','title','alt','placeholder'];
 const excluded=new Set(['SCRIPT','STYLE','NOSCRIPT','TEXTAREA','OPTION']);
-function one(node){if(node.nodeType===3){if(node.parentElement&&!excluded.has(node.parentElement.tagName)&&!node.parentElement.hasAttribute('data-language')){const v=tr(node.nodeValue);if(v!==node.nodeValue)node.nodeValue=v}return}
+function skipElement(el){return excluded.has(el.tagName)||el.hasAttribute('data-language');}
+function translateAttrs(el){
+ if(skipElement(el))return;
+ for(const a of attrs){const old=el.getAttribute(a);if(old!==null){const next=tr(old);if(next!==old)el.setAttribute(a,next)}}
+}
+function one(node){
+ if(node.nodeType===3){if(node.parentElement&&!skipElement(node.parentElement)){const v=tr(node.nodeValue);if(v!==node.nodeValue)node.nodeValue=v}return}
  if(node.nodeType!==1&&node.nodeType!==11)return;
- if(node.nodeType===1){if(excluded.has(node.tagName)||node.hasAttribute('data-language'))return;for(const a of attrs){const old=node.getAttribute(a);if(old!==null){const next=tr(old);if(next!==old)node.setAttribute(a,next)}}}
+ if(node.nodeType===1){if(skipElement(node))return;translateAttrs(node)}
  for(const child of node.childNodes)one(child);
 }
 function watch(root){
  one(root);
  if(language==='ko')return;
- const observer=new MutationObserver(records=>{for(const rec of records){if(rec.type==='characterData'||rec.type==='attributes')one(rec.target);else for(const n of rec.addedNodes)one(n)}});
+ // Process a burst of DOM mutations once per frame rather than synchronously
+ // rescanning a subtree on every attribute change or translated text update.
+ const subtrees=new Set(),textNodes=new Set(),attrNodes=new Set();
+ let frame=0;
+ function flush(){
+  frame=0;
+  const trees=[...subtrees],texts=[...textNodes],elements=[...attrNodes];
+  subtrees.clear();textNodes.clear();attrNodes.clear();
+  for(const node of trees)if(node.isConnected)one(node);
+  for(const node of texts)if(node.isConnected)one(node);
+  for(const node of elements)if(node.isConnected)translateAttrs(node);
+ }
+ const observer=new MutationObserver(records=>{
+  for(const rec of records){
+   if(rec.type==='characterData')textNodes.add(rec.target);
+   else if(rec.type==='attributes')attrNodes.add(rec.target);
+   else for(const n of rec.addedNodes)subtrees.add(n);
+  }
+  if(!frame&&(subtrees.size||textNodes.size||attrNodes.size))frame=requestAnimationFrame(flush);
+ });
  observer.observe(root,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});
 }
 function makeSelect(inGate){

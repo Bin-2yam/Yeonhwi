@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c1213"><title>연휘국 燕輝國 | ROYAL REALM</title><link rel="stylesheet" href="style.css?v=13"><style>
+<!doctype html><html lang="ko" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c1213"><title>연휘국 燕輝國 | ROYAL REALM</title><link rel="stylesheet" href="style.css?v=13"><style>
 #royalGateHost{display:none}
 html.royal-entry-active,html.royal-entry-active body{overflow:hidden;overscroll-behavior:none}
 html.royal-entry-active{background:#101718}
@@ -10,12 +10,12 @@ html.royal-entry-title-in .hero-copy{animation:realmTitleIn 1.5s ease both}
 @keyframes realmTitleIn{from{opacity:0}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){html.royal-entry-title-in .hero-copy{animation:none;opacity:1}}
 </style>
-<script>let skipLanguageGate=false;try{skipLanguageGate=sessionStorage.getItem("yeonhwi-language-skip-gate")==="1";sessionStorage.removeItem("yeonhwi-language-skip-gate")}catch{}if(!skipLanguageGate&&(!location.hash||location.hash==="#home"||location.hash==="#intro")){document.documentElement.classList.add("royal-entry-active");const l=document.createElement("link");l.rel="preload";l.as="image";l.href="assets/royal-gate.png";document.head.append(l);setTimeout(()=>{if(!window.royalEntryReady)document.documentElement.classList.remove("royal-entry-active")},12000)}</script></head><body><div id="royalGateHost" role="dialog" aria-modal="true" aria-label="연휘국 입장"><template shadowrootmode="open"><style>
+<script>let skipLanguageGate=false;try{skipLanguageGate=sessionStorage.getItem("yeonhwi-language-skip-gate")==="1";sessionStorage.removeItem("yeonhwi-language-skip-gate")}catch{}if(!skipLanguageGate&&(!location.hash||location.hash==="#home"||location.hash==="#intro")){document.documentElement.classList.add("royal-entry-active");const l=document.createElement("link");l.rel="preload";l.as="image";l.href="assets/royal-gate.png";document.head.append(l);setTimeout(()=>{if(!window.royalEntryReady){document.documentElement.classList.remove("royal-entry-active");document.getElementById("royalGateHost")?.remove();for(const el of document.querySelectorAll("body > header,body > main,body > footer,body > .music-player"))el.inert=false;}},12000)}</script></head><body><div id="royalGateHost" role="dialog" aria-modal="true" aria-label="연휘국 입장"><template shadowrootmode="open"><style>
 :host{display:block;color:#fff0cf;--gold:#eac88b;--ivory:#fff0cf;--dark:#091819;font-family:"Noto Serif CJK KR","Batang","Nanum Myeongjo",serif}
 *{box-sizing:border-box}
 .stage{position:absolute;inset:0;isolation:isolate;overflow:hidden;background:#101718}
 .stage.reveal-site{background:transparent}
-button{cursor:pointer;color:inherit;font:inherit}button:focus-visible{outline:2px solid #f8d58f;outline-offset:6px}
+button{cursor:pointer;color:inherit;font:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid #f8d58f;outline-offset:6px}
 .gate-backdrop{position:absolute;inset:0;z-index:2;background:#101116;overflow:hidden;pointer-events:none}
 .gate-backdrop:before{content:"";position:absolute;inset:-36px;background:url('assets/royal-gate.png') center/cover;filter:blur(27px) brightness(.56) saturate(1.2);transform:scale(1.1)}
 .gate-backdrop:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 23%,#0712198c 90%)}
@@ -92,7 +92,7 @@ button{cursor:pointer;color:inherit;font:inherit}button:focus-visible{outline:2p
 .traversing .haze{animation:haze-drift 6.25s ease both}
 .entered .haze{opacity:.14}
 @keyframes haze-drift{0%,12%{opacity:0;transform:translateX(-10%)}45%{opacity:.56}85%{opacity:.28;transform:translateX(10%)}100%{opacity:.14;transform:translateX(12%)}}
-.invitation{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:max(3.9vh,24px) 18px max(3.7vh,24px);pointer-events:none}
+.invitation{position:absolute;inset:0;z-index:7;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:max(3.9vh,24px) 18px max(3.7vh,24px);pointer-events:auto}
 .traversing .invitation{animation:invite-out .65s ease both}
 @keyframes invite-out{0%{opacity:1}100%{opacity:0;transform:translateY(6px)}}
 .wordmark{font:500 clamp(30px,5.2vw,65px)/1.1 "Noto Serif CJK KR","Batang",serif;letter-spacing:.25em;padding-left:.25em;text-shadow:0 3px 14px #05090b,0 0 25px #090b0c;color:#ffedbe;text-align:center}
@@ -163,4 +163,100 @@ button{cursor:pointer;color:inherit;font:inherit}button:focus-visible{outline:2p
 <button class="sound" id="sound" aria-pressed="false" type="button"><i aria-hidden="true">♫</i><span>음악 켜기</span></button>
 <button class="skip" id="skip" type="button">건너뛰기</button>
 <audio id="doorFx" src="assets/gate-opening.mp3" preload="auto"></audio>
-</div></template></div><header class="top"><a class="brand" href="#home" aria-label="연휘국 홈"><span class="seal">燕<br>輝</span><span><strong>연휘국</strong><small>YEONHWI</small></span></a><nav aria-label="주 메뉴"><a href="#home" data-nav="home">홈</a><a href="#works" data-nav="works">작품</a><a href="#archive" data-nav="archive">기록관</a><a href="#news" data-nav="news">소식</a></nav><a class="top-link" href="https://bin-2yam.github.io/Yeonhwi/" target="_blank" rel="noopener">기존 도감 ↗</a></header><main id="app"></main><footer><a href="#home" class="footer-brand">燕輝國</a><p>연휘국 창작 세계관 · @Bin_2yam</p><small>© Bin_2yam</small></footer><dialog id="viewer"><div class="viewerbar"><span id="viewtitle"></span><button id="viewzoom" type="button" aria-pressed="false" hidden>원본 크기</button><button id="closeviewer" aria-label="닫기">×</button></div><div id="viewimage"></div></dialog><section class="music-player" id="musicPlayer" aria-label="배경음악"><button id="musicToggle" class="music-toggle" aria-pressed="false" aria-label="배경음악 재생"><span id="musicSymbol" aria-hidden="true">♫</span></button><div class="music-info"><span>연휘국 · OST</span><small id="musicStatus" aria-live="polite">재생 대기</small></div><input id="musicVolume" type="range" min="0" max="100" value="45" aria-label="배경음악 음량"><span id="musicVolumeValue">45</span></section><audio id="ost" src="assets/yeonhwi-ost.mp3" loop preload="metadata"></audio><script src="content.js"></script><script src="house-data.js"></script><script src="gazetteer-data.js?v=6"></script><script src="locale-data.js?v=12"></script><script src="locale.js?v=12"></script><script src="locale-art.js?v=12"></script><script src="gazetteer.js?v=12"></script><script src="app.js?v=13"></script><script src="realm-music.js"></script><script src="royal-entrance.js?v=11"></script></body></html>
+</div></template></div><header class="top"><a class="brand" href="#home" aria-label="연휘국 홈"><span class="seal">燕<br>輝</span><span><strong>연휘국</strong><small>YEONHWI</small></span></a><nav aria-label="주 메뉴"><a href="#home" data-nav="home">홈</a><a href="#works" data-nav="works">작품</a><a href="#archive" data-nav="archive">기록관</a><a href="#news" data-nav="news">소식</a></nav><a class="top-link" href="https://bin-2yam.github.io/Yeonhwi/" target="_blank" rel="noopener">기존 도감 ↗</a></header><main id="app"></main><footer><a href="#home" class="footer-brand">燕輝國</a><p>연휘국 창작 세계관 · @Bin_2yam</p><small>© Bin_2yam</small></footer><dialog id="viewer"><div class="viewerbar"><span id="viewtitle"></span><button id="viewzoom" type="button" aria-pressed="false" hidden>원본 크기</button><button id="closeviewer" aria-label="닫기">×</button></div><div id="viewimage"></div></dialog><section class="music-player" id="musicPlayer" aria-label="배경음악"><button id="musicToggle" class="music-toggle" aria-pressed="false" aria-label="배경음악 재생"><span id="musicSymbol" aria-hidden="true">♫</span></button><div class="music-info"><span>연휘국 · OST</span><small id="musicStatus" aria-live="polite">재생 대기</small></div><input id="musicVolume" type="range" min="0" max="100" value="45" aria-label="배경음악 음량"><span id="musicVolumeValue">45</span></section><audio id="ost" src="assets/yeonhwi-ost.mp3" loop preload="metadata"></audio><script id="royal-entry-controller">
+(() => {
+"use strict";
+const root=document.documentElement,host=document.getElementById("royalGateHost");
+if(!host||!root.classList.contains("royal-entry-active")){host?.remove();return;}
+let shadow=host.shadowRoot;
+if(!shadow){
+ const template=host.querySelector("template");
+ if(!template){root.classList.remove("royal-entry-active");host.remove();return;}
+ shadow=host.attachShadow({mode:"open"});
+ shadow.append(template.content.cloneNode(true));template.remove();
+}
+const $=id=>shadow.getElementById(id);
+const stage=$("stage"),scene=$("gateScene"),invitation=$("invitation"),sound=$("sound"),fx=$("doorFx"),ost=document.getElementById("ost"),volume=document.getElementById("musicVolume");
+const reduce=matchMedia("(prefers-reduced-motion:reduce)");
+let phase="closed",enabled=true,started=false,timers=[],swellFrame=0;
+const blocked=[...document.querySelectorAll("body > header,body > main,body > footer,body > .music-player")].map(el=>[el,el.inert]);
+blocked.forEach(([el])=>{el.inert=true;});
+function resize(){scene.style.setProperty("--perspective",Math.round(scene.getBoundingClientRect().width*.89)+"px");}
+
+const targetVolume=()=>Math.max(0,Math.min(1,Number(volume?.value??45)/100));
+function updateSound(){
+ sound.setAttribute("aria-pressed",String(started&&enabled));
+ sound.querySelector("span").textContent=started&&enabled?"음악 끄기":"음악 켜기";
+}
+function safePlay(audio){if(!audio)return;try{Promise.resolve(audio.play()).catch(()=>{});}catch{}}
+function setMusic(on){
+ window.royalEntryMusicChoice=on;
+ // A genuine touch can occur before the site's later music script loads.
+ if(window.realmMusicReady)document.dispatchEvent(new CustomEvent("royal-entry:music",{detail:on}));
+ else if(on)safePlay(ost);else{try{ost?.pause();}catch{}}
+}
+function finish(){
+ if(phase==="complete")return;
+ phase="complete";
+ timers.forEach(clearTimeout);cancelAnimationFrame(swellFrame);
+ try{fx?.pause();}catch{}
+ try{if(ost)ost.volume=targetVolume();}catch{}
+ root.classList.remove("royal-entry-active","royal-entry-revealing","royal-entry-title-in");
+ root.classList.add("royal-entry-complete");
+ blocked.forEach(([el,inert])=>{el.inert=inert;});
+ host.remove();
+ document.dispatchEvent(new Event("royal-entry:complete"));
+ window.removeEventListener("resize",resize);
+ window.removeEventListener("hashchange",onHash);
+ if(!location.hash||location.hash==="#intro"||location.hash==="#home")document.querySelector(".hero-copy .primary")?.focus({preventScroll:true});
+}
+function enter(immediate=false){
+ if(phase!=="closed")return;
+ phase="opening";started=true;updateSound();
+ invitation.inert=true;
+ // Install the escape timer before optional audio or expensive animation setup.
+ timers.push(setTimeout(finish,8500));
+ try{
+  if(enabled){
+   if(ost)ost.volume=targetVolume()*(immediate||reduce.matches?1:.31);
+   setMusic(true);
+   if(!immediate&&!reduce.matches&&fx){try{fx.currentTime=0;}catch{}safePlay(fx);}
+  }else setMusic(false);
+ }catch{}
+ if(immediate||reduce.matches){finish();return;}
+ stage.classList.add("traversing");
+ const t0=performance.now();
+ function swell(now){
+   if(phase!=="opening")return;
+   try{if(enabled&&ost)ost.volume=targetVolume()*(.31+.69*Math.max(0,Math.min(1,(now-t0-2300)/3600)));}catch{}
+   if(now-t0<5900)swellFrame=requestAnimationFrame(swell);
+ }
+ swellFrame=requestAnimationFrame(swell);
+ // The archive becomes visible ONLY under the already opaque loading screen.
+ timers.push(setTimeout(()=>{stage.classList.add("reveal-site");root.classList.add("royal-entry-revealing");},4480));
+ timers.push(setTimeout(()=>root.classList.add("royal-entry-title-in"),6400));
+ timers.push(setTimeout(finish,8000));
+}
+function onHash(){if(location.hash&&location.hash!=="#intro"&&location.hash!=="#home")finish();}
+sound.addEventListener("click",()=>{
+ if(started&&enabled){enabled=false;setMusic(false);if(fx)fx.pause();}
+ else{enabled=true;started=true;if(ost&&phase==="closed")ost.volume=targetVolume();setMusic(true);}
+ updateSound();
+});
+function activate(button,action){
+ button.addEventListener("click",action);
+ // Retain native keyboard clicks and handle touch directly on devices that
+ // suppress a synthetic click after an animated or composited layer changes.
+ if(window.PointerEvent)button.addEventListener("pointerup",e=>{if(e.pointerType==="touch"&&e.isPrimary){e.preventDefault();action();}});
+ else button.addEventListener("touchend",e=>{if(e.changedTouches.length===1){e.preventDefault();action();}},{passive:false});
+}
+activate($("enter"),()=>enter());
+activate($("skip"),()=>phase==="closed"?enter(true):finish());
+window.addEventListener("resize",resize);window.addEventListener("hashchange",onHash);
+window.royalEntryReady=true;
+try{window.scrollTo(0,0);}catch{}
+try{if(fx)fx.volume=.76;}catch{}
+try{resize();}catch{}
+})();
+
+</script><script src="content.js"></script><script src="house-data.js"></script><script src="gazetteer-data.js?v=6"></script><script src="locale-data.js?v=12"></script><script src="locale.js?v=15"></script><script src="locale-art.js?v=12"></script><script src="gazetteer.js?v=12"></script><script src="app.js?v=14"></script><script src="realm-music.js?v=14"></script></body></html>

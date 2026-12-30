@@ -3,7 +3,7 @@ const ost=document.getElementById("ost"),toggle=document.getElementById("musicTo
 ost.volume=Number(volume.value)/100;
 let savedVolume;try{savedVolume=localStorage.getItem("yeonhwiVolume");}catch{}
 if(savedVolume!==null&&savedVolume!==undefined&&/^\d+$/.test(savedVolume)){volume.value=String(Math.max(0,Math.min(100,Number(savedVolume))));ost.volume=Number(volume.value)/100;value.textContent=volume.value;}
-let autoPending=true, attempt=0;
+let autoPending=window.royalEntryMusicChoice!==false, attempt=0;
 function syncMusic(){const playing=!ost.paused;const waiting=autoPending&&!playing;toggle.setAttribute("aria-pressed",String(playing));toggle.setAttribute("aria-label",playing?"배경음악 일시정지":"배경음악 재생");symbol.textContent=playing?"Ⅱ":"♫";status.textContent=playing?"재생 중":waiting?"화면을 클릭하면 재생":"음악 재생";}
 async function startMusic(){
   const current=++attempt;
@@ -21,7 +21,8 @@ document.addEventListener("royal-entry:music",e=>{
  if(e.detail===true){if(ost.paused)void startMusic();}
  else{++attempt;autoPending=false;ost.pause();syncMusic();}
 });
+window.realmMusicReady=true;
 syncMusic();
-if(!entryActive())void startMusic();
+if(!entryActive()&&window.royalEntryMusicChoice!==false&&ost.paused)void startMusic();
 
 })();

@@ -1,0 +1,275 @@
+/* 燕輝國 — crimson gonryongpo silk and gold dragon embroidery.
+   The original archive structure, artwork, motions and scripts are unchanged. */
+:root{
+  --ink:#2b080f;
+  --panel:#350d18;
+  --gold:#e0bc79;
+  --line:#9e704c70;
+  --text:#fff2df;
+  --muted:#e2cbbf;
+  --red:#a53b45;
+  --royal-brocade:url("assets/royal-crimson-brocade.webp");
+  --royal-panel:linear-gradient(132deg,#46101eea,#260810f5 75%);
+  --royal-control:#3c101b;
+  --royal-border:#b98c5f91;
+}
+/* A single continuous textile backdrop, with light falling across the woven
+   field. No animated background or texture repaints are needed. */
+html{background:#2e070f}
+body{position:relative;isolation:isolate;background:#2b080f;color:var(--text)}
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(90deg,#1c040b66 0%,#27060f40 27%,#27060f29 61%,#1d040b60 100%),var(--royal-brocade);
+  background-size:cover,cover;
+  background-position:center,center 35%;
+  background-repeat:no-repeat;
+}
+.top{
+  background:linear-gradient(180deg,#3d0d19f7,#22060ff5);
+  border-bottom:1px solid #d8ae6ca0;
+  box-shadow:0 2px 12px #14030a44;
+}
+.brand strong{color:#fff0d7}
+.top nav a{color:#e6cec0}
+.top nav a.active{color:#ffe3a8}
+.top nav a.active:after{background:#edc680;box-shadow:0 0 15px #e0ac5766}
+.top-link{color:#f2dbb6;border-color:#b58b5d90;background:#2f09138c}
+.seal{border-color:#d5a368;background:#781c2b;box-shadow:inset 0 0 0 3px #781c2b,inset 0 0 0 4px #e6b984;color:#ffdb9a}
+
+/* Keep the capital photograph on the right/top, with the royal textile filling
+   the original blank green areas and the image fading into the fabric. */
+.hero,.realm-hero{
+  background-color:#350914;
+  background-image:linear-gradient(90deg,#26050d6e,#30091240 55%,#24040b44),var(--royal-brocade);
+  background-size:cover,cover;
+  background-position:center,center 35%;
+  border-bottom-color:#d8ae6c9c;
+}
+.realm-hero .hero-shade{
+  background:linear-gradient(90deg,#25070d52 0%,#31091629 38%,transparent 67%),linear-gradient(0deg,#3109129c 0%,#31091224 10%,transparent 28%,transparent 90%,#30081122);
+}
+.hero-copy h1{color:#fff0cb;text-shadow:0 3px 7px #26050c,0 8px 32px #21030bb3}
+.hero-copy h2,.hero-copy p,.hero-copy .kicker,.hero-copy .roman{text-shadow:0 2px 5px #20040ad9,0 0 20px #1d020be0}
+.realm-hero .hero-copy p{color:#fff2e2}
+.hero-copy .roman,.realm-hero .hero-copy .kicker,.realm-hero .hero-copy .roman{color:#f4d39b}
+.primary{background:linear-gradient(125deg,#f3d89c,#d9b36c 65%,#ebc984);border-color:#ebce92;color:#330913;box-shadow:inset 0 0 0 1px #ffe4ac43,0 3px 10px #19030a55}
+.primary:hover{background:#ffe3ae;color:#2f0711}
+.secondary{background:linear-gradient(125deg,#5d1526de,#340911ed);border-color:#c5a06d;color:#f9deb0}
+.secondary:hover{background:#711b30;color:#fff0d7}
+.realm-hero .hero-controls .snow-toggle,.hero-controls button{background:#350b16e8;border-color:#d0a66d9e;color:#fff0dc}
+.realm-hero .hero-controls .snow-toggle[aria-pressed="false"]{background:#2e0914d9;color:#e5cdc0}
+
+/* A continuous red-silk hall, with gold rules and clear framed exhibition cards. */
+.shelf{background:linear-gradient(100deg,#26070e33,#30091224)}
+.archive-strip{background:linear-gradient(120deg,#450b1933 0%,#26070e40 70%);border-top:1px solid #b78b5880;border-bottom:1px solid #b78b5880}
+.section-head h2,.archive-main h2,.page>h1{color:#fff0d4;text-shadow:0 2px 10px #23040c90}
+.kicker,.section-head a,.textlink{color:#f0cf91}
+.section-head a,.textlink{border-bottom-color:#e5bb7e}
+.shelf-tip{background:linear-gradient(110deg,#3f0b19d9,#34091566);color:#ead1c4;border-color:#ab795569}
+.shelf-tip h3{color:#f7dba9}
+.plot h3,.exhibit h3{color:#fff4e1}
+.plot p,.page-intro,.breadcrumbs{color:#e7cfc2}
+.cover,.cover-motion{background:#290912;border-color:#c49766a8}
+.plot:hover .cover{border-color:#f2ce8d;box-shadow:0 8px 25px #1f030caa}
+.status,.cover-control{background:#2b0712ed;color:#f5d9a9;border-color:#cba875a8}
+.cover-control:hover,.cover-control:focus-visible{background:#e2bd7f;color:#2f0814}
+.exhibit{background:#32101a;border-color:#cfa66baf;box-shadow:0 3px 15px #20030b60}
+.exhibit:after{background:linear-gradient(0deg,#280711fa 0%,#26091088 38%,transparent 94%)}
+.exhibit img{opacity:.94}
+.exhibit small{color:#f0c981;text-shadow:0 1px 5px #180007}
+
+.page{background:linear-gradient(90deg,#20050c38,#28071143 70%,#24060f25)}
+.archive-nav{border-color:#c69a655e}
+.archive-nav a{color:#f1decb;background:#2d091345}
+.archive-nav a:hover{color:#fff1ca;background:#5a1425cb}
+.archive-nav a.active{color:#ffe3ab;background:linear-gradient(90deg,#771c32,#440c1cd9);border-color:#e5c284}
+.archive-main th{background:#4d1220;color:#ffe2ae}
+.archive-main td{background:#310913b0;color:#f2e1d1}
+.museum-item,.school,.person-tile,.gaz-card,.gaz-figure,.gaz-facts section,.gaz-related a{background:var(--royal-panel);border-color:var(--royal-border)}
+.update-entry{background:var(--royal-panel);border-color:var(--royal-border)}
+.museum-item p,.house-record-copy p,.gaz-card-copy p,.prose,.episode p{color:#f2e1d5}
+.update-entry h3,.update-list strong{color:#f6d9a3}
+.works-tabs button{color:#e5c9bd}
+.works-tabs button.on{background:#5b1427a8;color:#ffe2ad;border-color:#d0a46e}
+.storyhead{background:#3d0c1a}
+.storyhead:after{background:linear-gradient(90deg,#290812 15%,#2c0814e8 32%,#300a176b 60%,#29081220),linear-gradient(0deg,#2b080f,transparent 32%)}
+.subnav{background:#350b18;border-color:#b180557a}
+.subnav a{color:#e3c8b9}
+.subnav a.active{color:#ffe0a1;border-color:#e8bf79}
+.rank-person,.house-record,.house-record.house-royal{background:var(--royal-panel);border-color:#a77b5594}
+.rank-person:hover,.rank-person:focus-visible{background:#61162b;border-color:#e8c17f}
+.rank-label h3,.rank-person h3,.house-record-copy h3{color:#fff0dc}
+.rank-person p,.rank-label small,.house-record dt,.person-detail dt,.school small{color:#e1c6b9}
+.rank-tier::before{box-shadow:0 0 0 5px #340910}
+.rank-person>img,.realm-portrait-frame,.realm-portrait-video,.house-crest-img,.gaz-art{background:#290812}
+.house-record::before{background:linear-gradient(90deg,#2b071a30,transparent 40%,#1c030c20)}
+.house-record.house-royal{border-color:#d0aa73}
+.realm-portrait-control,.gaz-filters button,.gaz-map-list a,.search,#viewzoom{
+  background:var(--royal-control);border-color:var(--royal-border);color:#efdbb7
+}
+.realm-portrait-control:hover,.realm-portrait-control:focus-visible,.gaz-filters button[aria-pressed=true],.gaz-map-list a.selected{
+  background:#701d2e;border-color:#e7bf80;color:#fff0d4
+}
+.gaz-unmapped{background:radial-gradient(ellipse,#63182e,#340914)}
+.gaz-zoom>span,.gaz-pin{background:#340b17e8}
+dialog,#gaz-modal{background:#2b0812;color:#f8ddb0;border-color:#d2a771}
+.costume-selector,.costume-focus,.costume-point-info{background:var(--royal-panel);border-color:var(--royal-border)}
+.costume-selector[aria-pressed="true"] .costume-card-label,.costume-point-list button[aria-pressed="true"]{background:#721b30;border-color:#e6c287}
+.costume-card-label>span,.costume-choice-note,.costume-museum-note,.costume-heading p,.costume-focus-title p,.costume-instruction{color:#ecd8c8}
+.costume-point-list button,.costume-hotspot{background:#3a0d1b;border-color:#b98c5f;color:#fff0d8}
+.costume-hotspot[aria-pressed="true"]{background:#efd097;color:#350b17;box-shadow:0 0 0 4px #4e1721bb,0 0 16px #ffd98aab}
+.costume-explanation p{color:#f4e3d4}
+.site-language,.site-language select option{background:#350b17;color:#f5d9ae;border-color:#bd8c5b80}
+.site-language button{background:#3b0e1b;color:#f0d6b1;border-color:#bc8d638f}
+.site-language button[aria-pressed=true]{background:linear-gradient(125deg,#ffe1a2,#d6ad6a);border-color:#f4d99f;color:#350b17}
+.music-player{background:linear-gradient(120deg,#4b1020f5,#2a0712f7);border-color:#d6b170;color:#f7dba6;box-shadow:0 7px 24px #20030b95}
+.music-toggle{background:#6b172b;color:#ffe2aa;border-color:#dfb67c}
+.music-info>span{color:#ffe5be}.music-info small,#musicVolumeValue{color:#ead3b7}
+#musicVolume{accent-color:#dfbb7e}
+footer{background:linear-gradient(180deg,#2c0913b0,#24060fef);border-top:1px solid #c2916170;color:#e0c2b2}
+.footer-brand{color:#f3cc84}
+@media(max-width:900px) and (min-width:601px){
+ .realm-hero .hero-shade{background:linear-gradient(90deg,#2e0815bc 0%,#300a1460 46%,transparent 78%),linear-gradient(0deg,#310912a1 0%,transparent 25%)}
+}
+@media(max-width:600px){
+ body::before{background-image:linear-gradient(90deg,#25050e5a,#30081537 40%,#25050e4a),var(--royal-brocade);background-position:center,center 40%}
+ .realm-hero{background-image:linear-gradient(90deg,#20030b8f 0%,#31091450 68%,#20030b50),var(--royal-brocade);background-position:center,center 27%;background-size:cover,cover}
+ .realm-hero .hero-shade{background:linear-gradient(0deg,#2b071154 0%,#2b071128 50%,transparent 84%)}
+ .storyhead:after{background:linear-gradient(90deg,#2b0814da,#2b081440),linear-gradient(0deg,#2b0814,transparent 52%)}
+ .shelf-tip{background:linear-gradient(100deg,#29070f80,#31081430)}
+ .archive-strip{background:linear-gradient(110deg,#29060f18,#29060f32)}
+ .rank-tier::before{box-shadow:0 0 0 3px #340910}
+}
+
+/* Royal portrait gallery: preserve faces in the wide archive cover and
+   distinguish the four royal portraits with individually illuminated frames. */
+.exhibit[href="#archive/people"] img {
+  object-position: 50% 7%;
+}
+.exhibit[href="#archive/people"]:after {
+  background: linear-gradient(0deg,#280711f5 0%,#280711ac 16%,#28071129 40%,transparent 73%);
+}
+.rank-person[href="#person/lee-yeonseong"] {
+  --portrait-edge: #edc477;
+  --portrait-glow: #f1b64d;
+}
+.rank-person[href="#person/lee-yeonjeong"] {
+  --portrait-edge: #ed769c;
+  --portrait-glow: #d83b72;
+}
+.rank-person[href="#person/han-okryeon"] {
+  --portrait-edge: #f4b8ce;
+  --portrait-glow: #ed91b5;
+}
+.rank-person[href="#person/lee-yeongyeom"] {
+  --portrait-edge: #90c8f4;
+  --portrait-glow: #5388e8;
+}
+.rank-person[href="#person/lee-yeonseong"],
+.rank-person[href="#person/lee-yeonjeong"],
+.rank-person[href="#person/han-okryeon"],
+.rank-person[href="#person/lee-yeongyeom"] {
+  border: 2px solid var(--portrait-edge);
+  border-radius: 5px;
+  box-shadow: 0 0 7px color-mix(in srgb, var(--portrait-glow) 76%, transparent),
+              0 0 20px color-mix(in srgb, var(--portrait-glow) 32%, transparent),
+              0 5px 18px #19030a70;
+  transition: border-color .22s ease, box-shadow .25s ease, background .25s ease;
+}
+.rank-person[href="#person/lee-yeonseong"]:is(:hover,:focus-visible),
+.rank-person[href="#person/lee-yeonjeong"]:is(:hover,:focus-visible),
+.rank-person[href="#person/han-okryeon"]:is(:hover,:focus-visible),
+.rank-person[href="#person/lee-yeongyeom"]:is(:hover,:focus-visible) {
+  border-color: color-mix(in srgb, var(--portrait-edge) 78%, white);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--portrait-glow) 90%, transparent),
+              0 0 26px color-mix(in srgb, var(--portrait-glow) 47%, transparent),
+              0 5px 18px #19030a70;
+}
+
+/* Only the sovereign house and seven great houses receive animated heraldry.
+   The ordinary houses deliberately keep their original museum treatment. */
+.house-record[data-house-fx=dragon]  {--house-edge:#edc878;--house-light:#ffce64;--house-pale:#fff4bd;--house-fade:#c28a26;--fx-time:6s}
+.house-record[data-house-fx=peony]   {--house-edge:#efb3ce;--house-light:#ee91b4;--house-pale:#fff0ef;--house-fade:#b94f79;--fx-time:6.6s}
+.house-record[data-house-fx=phoenix] {--house-edge:#c88bc5;--house-light:#f7a456;--house-pale:#fff0a2;--house-fade:#9d427d;--fx-time:4.8s}
+.house-record[data-house-fx=tiger]   {--house-edge:#96c6f4;--house-light:#8fcfff;--house-pale:#e8f9ff;--house-fade:#5c83b9;--fx-time:5.9s}
+.house-record[data-house-fx=crane]   {--house-edge:#c2a0e5;--house-light:#aa87e1;--house-pale:#ebd8ff;--house-fade:#7755ad;--fx-time:7.2s}
+.house-record[data-house-fx=koi]     {--house-edge:#78d4ae;--house-light:#f2d27c;--house-pale:#fff6c1;--house-fade:#329676;--fx-time:6.8s}
+.house-record[data-house-fx=lotus]   {--house-edge:#a6e1e7;--house-light:#c7f5f5;--house-pale:#fff;--house-fade:#5ea6bd;--fx-time:7.5s}
+.house-record[data-house-fx=hawk]    {--house-edge:#8fc8a2;--house-light:#a4cdb7;--house-pale:#edf7e9;--house-fade:#497e66;--fx-time:5.4s}
+.house-record[data-house-fx]{
+ border:1.5px solid var(--house-edge);
+ border-radius:5px;
+ box-shadow:0 0 6px color-mix(in srgb,var(--house-edge) 64%,transparent),
+            0 0 18px color-mix(in srgb,var(--house-fade) 34%,transparent),
+            0 4px 14px #20040a80;
+}
+.house-record[data-house-fx=dragon]{
+ border:2px solid var(--house-edge);
+ box-shadow:0 0 9px #edc878ab,0 0 27px #d8934459,0 4px 20px #25030a;
+}
+.house-record[data-house-fx] .house-crest-img{
+ position:relative;isolation:isolate;border-color:var(--house-edge);
+ box-shadow:0 0 12px color-mix(in srgb,var(--house-light) 32%,transparent),0 5px 14px #120309a0;
+}
+.house-record[data-house-fx] .house-symbol{color:var(--house-pale)}
+.house-fx{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;contain:layout paint}
+.house-fx:before,.house-fx:after,.house-fx i{content:"";display:block;position:absolute;pointer-events:none;animation-play-state:paused!important}
+.house-fx-active .house-fx:before,.house-fx-active .house-fx:after,.house-fx-active .house-fx i{animation-play-state:running!important}
+.house-fx:before{
+ inset:-30%;opacity:0;background:linear-gradient(118deg,transparent 42%,var(--house-pale) 48%,var(--house-light) 50%,transparent 57%);
+ mix-blend-mode:screen;animation:heraldic-glint 8.8s ease-in-out infinite;
+}
+.house-fx:after{
+ inset:11%;border:1px solid var(--house-light);border-radius:50%;opacity:0;
+ box-shadow:0 0 8px var(--house-light),inset 0 0 7px var(--house-light);
+ animation:heraldic-ring var(--fx-time) ease-out infinite;
+}
+.house-fx i{
+ --x:20%;--y:84%;--drift:12px;--delay:0s;--size:4px;
+ left:var(--x);top:var(--y);width:var(--size);height:var(--size);
+ border-radius:50%;background:var(--house-pale);box-shadow:0 0 7px 1px var(--house-light);
+ opacity:0;animation:heraldic-rise var(--fx-time) var(--delay) ease-in-out infinite;
+}
+.house-fx i:nth-child(2){--x:72%;--y:70%;--drift:-16px;--delay:-1.7s;--size:3px}
+.house-fx i:nth-child(3){--x:40%;--y:90%;--drift:16px;--delay:-3.3s;--size:5px}
+.house-fx i:nth-child(4){--x:85%;--y:55%;--drift:-14px;--delay:-4.5s;--size:3px}
+.house-fx i:nth-child(5){--x:12%;--y:48%;--drift:18px;--delay:-2.6s;--size:3px}
+.house-fx i:nth-child(6){--x:54%;--y:78%;--drift:21px;--delay:-4.6s;--size:4px}
+.house-fx i:nth-child(7){--x:91%;--y:89%;--drift:-22px;--delay:-1.2s;--size:5px}
+.house-fx i:nth-child(8){--x:29%;--y:63%;--drift:-12px;--delay:-5.5s;--size:3px}
+/* Dragon: royal golden circular halo, with eight glints. */
+[data-house-fx=dragon] .house-fx:after{inset:8%;border-width:2px;box-shadow:0 0 12px #ffd87d,inset 0 0 8px #ffd87d}
+[data-house-fx=dragon] .house-fx:before{animation-duration:6.2s}
+/* Peony & lotus: softly drifting petals, differing in color and cadence. */
+:is([data-house-fx=peony],[data-house-fx=lotus]) .house-fx i{
+ width:clamp(6px,9%,11px);height:clamp(4px,5%,7px);
+ border-radius:85% 20% 85% 20%;background:linear-gradient(135deg,var(--house-pale),var(--house-light));
+ box-shadow:0 0 4px var(--house-light);animation-name:heraldic-petal;
+}
+:is([data-house-fx=peony],[data-house-fx=lotus]) .house-fx:after{animation-name:heraldic-bloom;border-width:1px}
+/* Phoenix: warm embers rising on a diagonal. */
+[data-house-fx=phoenix] .house-fx i{width:3px;height:8px;border-radius:60%;background:linear-gradient(0deg,#ef622d,#ffda78);box-shadow:0 0 8px #ff953c;animation-name:heraldic-ember}
+[data-house-fx=phoenix] .house-fx:after{display:none}
+/* White tiger: cold snow-glints, falling through the crest. */
+[data-house-fx=tiger] .house-fx i{width:5px;height:5px;border-radius:1px;transform:rotate(45deg);animation-name:heraldic-frost}
+[data-house-fx=tiger] .house-fx:after{display:none}
+/* Black crane & hawk: violet feathers and silver wind streaks. */
+[data-house-fx=crane] .house-fx i{width:10px;height:4px;border-radius:95% 5% 95% 5%;background:linear-gradient(90deg,transparent,var(--house-pale));box-shadow:none;animation-name:heraldic-feather}
+[data-house-fx=hawk] .house-fx i{width:21px;height:2px;border-radius:100%;background:linear-gradient(90deg,transparent,var(--house-pale),transparent);box-shadow:none;animation-name:heraldic-wind}
+:is([data-house-fx=crane],[data-house-fx=hawk]) .house-fx:after{display:none}
+/* Golden koi: jade water-ripple around its medallion. */
+[data-house-fx=koi] .house-fx:after{inset:22%;border-color:#a5ead8;box-shadow:0 0 8px #6bc9ae,inset 0 0 7px #6bc9ae;animation-name:heraldic-ripple}
+[data-house-fx=koi] .house-fx i{background:transparent;border:1px solid var(--house-pale);box-shadow:0 0 4px var(--house-light);animation-name:heraldic-bubble}
+@keyframes heraldic-glint{0%,53%{transform:translateX(-90%);opacity:0}59%{opacity:.28}72%{transform:translateX(90%);opacity:0}100%{transform:translateX(90%);opacity:0}}
+@keyframes heraldic-ring{0%,14%{transform:scale(.78);opacity:0}28%{opacity:.6}64%,100%{transform:scale(1.17);opacity:0}}
+@keyframes heraldic-rise{0%{transform:translate(0,12px) scale(.5);opacity:0}25%{opacity:.86}80%{opacity:.5}100%{transform:translate(var(--drift),-72px) scale(.6);opacity:0}}
+@keyframes heraldic-petal{0%{transform:translate(-10px,-75px) rotate(-35deg);opacity:0}22%{opacity:.78}75%{opacity:.6}100%{transform:translate(var(--drift),22px) rotate(160deg);opacity:0}}
+@keyframes heraldic-bloom{0%,23%{transform:scale(.48);opacity:0}46%{opacity:.43}82%,100%{transform:scale(1.12);opacity:0}}
+@keyframes heraldic-ember{0%{transform:translate(0,17px) rotate(18deg) scale(.6);opacity:0}18%{opacity:.95}75%{opacity:.63}100%{transform:translate(calc(var(--drift) + 15px),-89px) rotate(30deg) scale(.2);opacity:0}}
+@keyframes heraldic-frost{0%{transform:translate(8px,-88px) rotate(45deg) scale(.65);opacity:0}20%{opacity:.9}80%{opacity:.66}100%{transform:translate(var(--drift),40px) rotate(150deg) scale(.4);opacity:0}}
+@keyframes heraldic-feather{0%{transform:translate(-28px,-72px) rotate(-40deg);opacity:0}25%{opacity:.9}78%{opacity:.62}100%{transform:translate(35px,25px) rotate(125deg);opacity:0}}
+@keyframes heraldic-wind{0%,12%{transform:translate(-85px,14px) rotate(-18deg);opacity:0}32%,60%{opacity:.85}90%,100%{transform:translate(70px,-20px) rotate(-18deg);opacity:0}}
+@keyframes heraldic-ripple{0%,14%{transform:scale(.3);opacity:0}31%{opacity:.7}82%,100%{transform:scale(1.7);opacity:0}}
+@keyframes heraldic-bubble{0%{transform:translate(0,15px) scale(.4);opacity:0}28%{opacity:.86}80%{opacity:.5}100%{transform:translate(var(--drift),-68px) scale(1.25);opacity:0}}
+@media(prefers-reduced-motion:reduce){.house-fx{display:none}}

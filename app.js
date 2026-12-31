@@ -203,11 +203,94 @@ const newsUpdate={
  ['記録の修正','国土地図の名称と王室人物関係図の表記を修正しました。天月学宮の詳細設定は公開まで非公開です。']
  ],people:'人物録',maps:'地図・地理'}
 };
+const newsDecember31={
+ ko:{date:'2026.12.31',type:'사이트 업데이트',title:'왕실 테마 개편 및 가문·인물 이펙트 업데이트',intro:'연휘국의 왕실 자수와 문양을 중심으로 기록관의 시각 디자인을 개편했습니다.',items:[
+ ['왕실 UI 개편','붉은 곤룡포의 비단 질감과 황금 용·운문 자수를 배경에 적용하고, 색상과 전시 카드 디자인을 정비했습니다.'],
+ ['인물록 개선','홈 인물록 배너의 얼굴 잘림을 보정했으며 이연성·이연정·한옥련·이연겸의 카드에 각각의 상징색을 따라 움직이는 빛의 테두리를 적용했습니다.'],
+ ['가문 도감 이펙트','천율 이씨 왕실과 칠대명문의 문양 및 상징색에 맞춘 빛의 테두리를 적용했습니다. 그 밖의 유력 가문은 기존 전시 형태를 유지합니다.'],
+ ['접속 안정성','한국어 첫 접속에서도 적색 왕실 테마가 적용되도록 개선하고, 테두리 효과를 영상·눈 효과와 별도로 켜고 끌 수 있도록 했습니다.']
+ ],people:'인물록',houses:'가문 도감'},
+ en:{date:'Dec 31, 2026',type:'Site update',title:'Royal visual theme and animated heraldic frames',intro:'The archives now feature a new visual identity inspired by the royal embroidery and emblems of Yeonhwi.',items:[
+ ['Royal visual theme','Crimson silk, golden dragon embroidery and cloud motifs now form the backdrop, with coordinated colors and exhibition cards.'],
+ ['Character records','The home page portrait banner has been reframed, and the four royal figures have animated borders in their individual signature colors.'],
+ ['Clan heraldry','The royal House of Lee and the Seven Great Houses receive animated borders matching their emblems and signature colors. Other influential clans retain the original exhibition style.'],
+ ['Loading and motion controls','The crimson theme is applied on the initial Korean-language visit. Border effects can be controlled separately from portrait animations and snow.']
+ ],people:'Character records',houses:'Clan heraldry'},
+ ja:{date:'2026年12月31日',type:'サイト更新',title:'王室テーマの刷新と家門・人物エフェクトの更新',intro:'燕輝国の王室刺繍と紋様を中心に、記録館のビジュアルデザインを刷新しました。',items:[
+ ['王室UIの刷新','深紅の絹地に金の龍と雲紋の刺繍を配した背景を使用し、配色と展示カードを調整しました。'],
+ ['人物録の改善','ホームの人物録バナーの構図を調整し、イ・ヨンソン、イ・ヨンジョン、ハン・オクリョン、イ・ヨンギョムのカードに、それぞれの象徴色の光が巡る枠を追加しました。'],
+ ['家門図鑑エフェクト','天栗李氏の王室と七大名門に、紋様と象徴色に合わせた光の枠を追加しました。その他の有力家門は従来の展示形式を維持しています。'],
+ ['表示の安定化','韓国語での初回アクセスにも深紅の王室テーマを適用し、枠のエフェクトを人物モーションや雪と個別に切り替えられるようにしました。']
+ ],people:'人物録',houses:'家門図鑑'}
+};
+function latestNews(){
+ const n=newsDecember31[window.realmLanguage]||newsDecember31.ko;
+ return '<article class="museum-item update-entry"><div class="update-meta"><time datetime="2026-12-31">'+esc(n.date)+'</time><span>'+esc(n.type)+'</span></div><h3>'+esc(n.title)+'</h3><p>'+esc(n.intro)+'</p><ul class="update-list">'+n.items.map(([name,detail])=>'<li><strong>'+esc(name)+'</strong><p>'+esc(detail)+'</p></li>').join('')+'</ul><div class="update-links">'+link('archive/people',esc(n.people),'secondary')+link('archive/houses',esc(n.houses),'secondary')+'</div></article>';
+}
+
 function news(){
  const n=newsUpdate[window.realmLanguage]||newsUpdate.ko;
- return '<div class="wrap page"><div class="kicker">CHRONICLE</div><h1>새 소식</h1><div class="news-list">'+window.royalCostumeNews()+'<article class="museum-item update-entry"><div class="update-meta"><time datetime="2026-12-30">'+esc(n.date)+'</time><span>'+esc(n.type)+'</span></div><h3>'+esc(n.title)+'</h3><p>'+esc(n.intro)+'</p><ul class="update-list">'+n.items.map(([name,detail])=>'<li><strong>'+esc(name)+'</strong><p>'+esc(detail)+'</p></li>').join('')+'</ul><div class="update-links">'+link('archive/people',esc(n.people),'secondary')+link('archive/map',esc(n.maps),'secondary')+'</div></article><article class="museum-item"><small>공개 예정</small><h3>천월학궁</h3><p>개별 학원 설정은 작품 공개 전까지 비공개입니다.</p>'+link('story/academy','작품 안내 →','textlink')+'</article></div></div>'
+ return '<div class="wrap page"><div class="kicker">CHRONICLE</div><h1>새 소식</h1><div class="news-list">'+latestNews()+window.royalCostumeNews()+'<article class="museum-item update-entry"><div class="update-meta"><time datetime="2026-12-30">'+esc(n.date)+'</time><span>'+esc(n.type)+'</span></div><h3>'+esc(n.title)+'</h3><p>'+esc(n.intro)+'</p><ul class="update-list">'+n.items.map(([name,detail])=>'<li><strong>'+esc(name)+'</strong><p>'+esc(detail)+'</p></li>').join('')+'</ul><div class="update-links">'+link('archive/people',esc(n.people),'secondary')+link('archive/map',esc(n.maps),'secondary')+'</div></article><article class="museum-item"><small>공개 예정</small><h3>천월학궁</h3><p>개별 학원 설정은 작품 공개 전까지 비공개입니다.</p>'+link('story/academy','작품 안내 →','textlink')+'</article></div></div>'
 }
 function notFound(){return '<div class="wrap page"><h1>기록을 찾을 수 없습니다.</h1>'+link('home','홈으로','primary')+'</div>'}
-function render(scroll=true){let [page,...rest]=(location.hash.slice(1)==='intro'?'home':location.hash.slice(1)||'home').split('/');let selected=page==='story'?'works':page==='person'?'archive':page;document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===selected));app.innerHTML=page==='home'?home():page==='works'?worksPage():page==='story'?story(...rest):page==='archive'?archive(...rest):page==='person'?person(...rest):page==='news'?news():notFound();document.title=window.realmT('연휘국 燕輝國 | '+({home:'ROYAL REALM',works:'연작',story:'작품',archive:'기록관',person:'인물록',news:'새 소식'}[page]||'ROYAL REALM'));if(scroll)window.scrollTo(0,0);initCovers();initPortraits();initHouseEffects();}
+// Decorative border animation is independent of portrait video and snowfall.
+const edgeLabels={ko:['테두리 효과 끄기','테두리 효과 켜기'],en:['Turn border effects off','Turn border effects on'],ja:['枠のエフェクトをオフ','枠のエフェクトをオン']};
+let edgeEnabled=true, edgeObserver=null;
+try{edgeEnabled=localStorage.getItem('yeonhwi-edge-effects')!=='off'}catch{}
+const edgeSelector='.rank-person[href="#person/lee-yeonseong"],.rank-person[href="#person/lee-yeonjeong"],.rank-person[href="#person/han-okryeon"],.rank-person[href="#person/lee-yeongyeom"],.house-record[data-house-fx]';
+function syncEdgeEffects(){
+ document.documentElement.classList.toggle('edge-effects-off',!edgeEnabled);
+ for(const b of document.querySelectorAll('[data-edge-toggle]')){
+  b.setAttribute('aria-pressed',String(edgeEnabled));
+  b.textContent=(edgeLabels[window.realmLanguage]||edgeLabels.ko)[edgeEnabled?0:1];
+ }
+}
+function initEdgeEffects(){
+ edgeObserver?.disconnect();
+ edgeObserver=null;
+ const cards=[...app.querySelectorAll(edgeSelector)];
+ if(!cards.length)return;
+ const ns='http://www.w3.org/2000/svg';
+ for(const [i,card] of cards.entries()){
+  card.classList.add('edge-fx-card','edge-fx-active');
+  card.style.setProperty('--edge-delay',(-i*0.79)+'s');
+  const svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('class','edge-fx-svg');
+  svg.setAttribute('aria-hidden','true');
+  svg.setAttribute('focusable','false');
+  for(const [klass,dashes] of [['edge-tail','10 90'],['edge-core','2.6 97.4'],['edge-glints','0.7 31.7 0.5 67.1']]){
+   const path=document.createElementNS(ns,'rect');
+   path.setAttribute('class','edge-fx-stroke '+klass);
+   path.setAttribute('pathLength','100');
+   path.setAttribute('rx','4');
+   path.setAttribute('ry','4');
+   path.setAttribute('fill','none');
+   path.setAttribute('stroke-dasharray',dashes);
+   path.setAttribute('stroke-linecap','round');
+   svg.append(path);
+  }
+  card.append(svg);
+ }
+ if('IntersectionObserver' in window){
+  edgeObserver=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>target.classList.toggle('edge-fx-active',isIntersecting)),{threshold:0});
+  cards.forEach(c=>edgeObserver.observe(c));
+ }
+ const controls=document.createElement('div');
+ controls.className='edge-fx-controls';
+ const btn=document.createElement('button');
+ btn.type='button';btn.className='secondary edge-fx-toggle';btn.setAttribute('data-edge-toggle','');
+ btn.addEventListener('click',()=>{
+  edgeEnabled=!edgeEnabled;
+  try{localStorage.setItem('yeonhwi-edge-effects',edgeEnabled?'on':'off')}catch{}
+  syncEdgeEffects();
+ });
+ controls.append(btn);
+ const hierarchy=app.querySelector('.royal-hierarchy');
+ if(hierarchy)hierarchy.querySelector('.rank-intro').after(controls);
+ else app.querySelector('.house-group')?.before(controls);
+ syncEdgeEffects();
+}
+
+function render(scroll=true){let [page,...rest]=(location.hash.slice(1)==='intro'?'home':location.hash.slice(1)||'home').split('/');let selected=page==='story'?'works':page==='person'?'archive':page;document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('active',a.dataset.nav===selected));app.innerHTML=page==='home'?home():page==='works'?worksPage():page==='story'?story(...rest):page==='archive'?archive(...rest):page==='person'?person(...rest):page==='news'?news():notFound();document.title=window.realmT('연휘국 燕輝國 | '+({home:'ROYAL REALM',works:'연작',story:'작품',archive:'기록관',person:'인물록',news:'새 소식'}[page]||'ROYAL REALM'));if(scroll)window.scrollTo(0,0);initCovers();initPortraits();initHouseEffects();initEdgeEffects();}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-cover-play')){const v=b.closest('.motion-entry').querySelector('.cover-motion');v.dataset.manual='true';v.muted=true;if(!v.getAttribute('src'))v.src=v.dataset.motionSrc;try{v.currentTime=0}catch{}v.play().catch(()=>{});return}if(b.hasAttribute('data-snow')){snowEnabled=!snowEnabled;const hero=document.getElementById('hero');hero.classList.toggle('snow-enabled',snowEnabled);b.setAttribute('aria-pressed',String(snowEnabled));b.textContent=snowEnabled?'❄ 눈 효과 끄기':'❄ 눈 효과 켜기'}else if(b.dataset.filter){filter=b.dataset.filter;render(false)}else if(b.dataset.image){document.getElementById('viewimage').classList.remove('native-size');document.getElementById('viewimage').innerHTML=window.realmArt(b.dataset.image,b.dataset.title,{eager:true});const zoomBtn=document.getElementById('viewzoom');zoomBtn.hidden=!document.getElementById('viewimage').querySelector('.localized-art');zoomBtn.setAttribute('aria-pressed','false');zoomBtn.textContent=window.realmT('원본 크기');document.getElementById('viewtitle').textContent=b.dataset.title;document.getElementById('viewer').showModal()}});
 document.getElementById('viewzoom').onclick=()=>{const z=document.getElementById('viewimage'),b=document.getElementById('viewzoom'),on=z.classList.toggle('native-size');b.setAttribute('aria-pressed',String(on));b.textContent=window.realmT(on?'화면 맞춤':'원본 크기');};document.getElementById('closeviewer').onclick=()=>document.getElementById('viewer').close();document.getElementById('viewer').addEventListener('click',e=>{if(e.target.id==='viewer')e.target.close()});document.addEventListener('input',e=>{if(e.target.id==='office-search')document.getElementById('offices').innerHTML=officeRows(e.target.value.trim())});window.addEventListener('hashchange',()=>render());render();

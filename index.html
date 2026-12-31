@@ -1,4 +1,68 @@
-<!doctype html><html lang="ko" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#360b17"><title>연휘국 燕輝國 | ROYAL REALM</title><link rel="stylesheet" href="style.css?v=16"><link rel="stylesheet" href="royal-theme.css?v=19"><style>
+<!doctype html><html lang="ko" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="yeonhwi-build" content="2026-12-31.2"><meta name="theme-color" content="#360b17"><title>연휘국 燕輝國 | ROYAL REALM</title><link rel="stylesheet" href="style.css?v=20261231-2"><style id="royal-theme-critical">
+/* 燕輝國 — crimson gonryongpo silk and gold dragon embroidery.
+   The original archive structure, artwork, motions and scripts are unchanged. */
+:root{
+  --ink:#2b080f;
+  --panel:#350d18;
+  --gold:#e0bc79;
+  --line:#9e704c70;
+  --text:#fff2df;
+  --muted:#e2cbbf;
+  --red:#a53b45;
+  --royal-brocade:url("assets/royal-crimson-brocade.webp");
+  --royal-panel:linear-gradient(132deg,#46101eea,#260810f5 75%);
+  --royal-control:#3c101b;
+  --royal-border:#b98c5f91;
+}
+/* A single continuous textile backdrop, with light falling across the woven
+   field. No animated background or texture repaints are needed. */
+html{background:#2e070f}
+body{position:relative;isolation:isolate;background:#2b080f;color:var(--text)}
+body::before{
+  content:"";
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(90deg,#1c040b66 0%,#27060f40 27%,#27060f29 61%,#1d040b60 100%),var(--royal-brocade);
+  background-size:cover,cover;
+  background-position:center,center 35%;
+  background-repeat:no-repeat;
+}
+.top{
+  background:linear-gradient(180deg,#3d0d19f7,#22060ff5);
+  border-bottom:1px solid #d8ae6ca0;
+  box-shadow:0 2px 12px #14030a44;
+}
+.brand strong{color:#fff0d7}
+.top nav a{color:#e6cec0}
+.top nav a.active{color:#ffe3a8}
+.top nav a.active:after{background:#edc680;box-shadow:0 0 15px #e0ac5766}
+.top-link{color:#f2dbb6;border-color:#b58b5d90;background:#2f09138c}
+.seal{border-color:#d5a368;background:#781c2b;box-shadow:inset 0 0 0 3px #781c2b,inset 0 0 0 4px #e6b984;color:#ffdb9a}
+
+/* Keep the capital photograph on the right/top, with the royal textile filling
+   the original blank green areas and the image fading into the fabric. */
+.hero,.realm-hero{
+  background-color:#350914;
+  background-image:linear-gradient(90deg,#26050d6e,#30091240 55%,#24040b44),var(--royal-brocade);
+  background-size:cover,cover;
+  background-position:center,center 35%;
+  border-bottom-color:#d8ae6c9c;
+}
+.realm-hero .hero-shade{
+  background:linear-gradient(90deg,#25070d52 0%,#31091629 38%,transparent 67%),linear-gradient(0deg,#3109129c 0%,#31091224 10%,transparent 28%,transparent 90%,#30081122);
+}
+.hero-copy h1{color:#fff0cb;text-shadow:0 3px 7px #26050c,0 8px 32px #21030bb3}
+.hero-copy h2,.hero-copy p,.hero-copy .kicker,.hero-copy .roman{text-shadow:0 2px 5px #20040ad9,0 0 20px #1d020be0}
+.realm-hero .hero-copy p{color:#fff2e2}
+.hero-copy .roman,.realm-hero .hero-copy .kicker,.realm-hero .hero-copy .roman{color:#f4d39b}
+.primary{background:linear-gradient(125deg,#f3d89c,#d9b36c 65%,#ebc984);border-color:#ebce92;color:#330913;box-shadow:inset 0 0 0 1px #ffe4ac43,0 3px 10px #19030a55}
+.primary:hover{background:#ffe3ae;color:#2f0711}
+.secondary{background:linear-gradient(125deg,#5d1526de,#340911ed);border-color:#c5a06d;color:#f9deb0}
+.secondary:hover{background:#711b30;color:#fff0d7}
+.realm-hero .hero-controls .snow-toggle,.hero-controls button{background:#350b16e8;border-color:#d0a66d9e;color:#fff0dc}
+.realm-hero .hero-controls .snow-toggle[aria-pressed="false"]{background:#2e0914d9;color:#e5cdc0}
+
+
+</style><link rel="stylesheet" href="royal-theme.css?v=20261231-2"><style>
 #royalGateHost{display:none}
 html.royal-entry-active,html.royal-entry-active body{overflow:hidden;overscroll-behavior:none}
 html.royal-entry-active{background:#101718}
@@ -259,4 +323,4 @@ try{if(fx)fx.volume=.76;}catch{}
 try{resize();}catch{}
 })();
 
-</script><script src="content.js"></script><script src="house-data.js"></script><script src="gazetteer-data.js?v=6"></script><script src="locale-data.js?v=12"></script><script src="costumes.js?v=16"></script><script src="locale.js?v=15"></script><script src="locale-art.js?v=12"></script><script src="gazetteer.js?v=12"></script><script src="app.js?v=19"></script><script src="realm-music.js?v=14"></script></body></html>
+</script><script src="content.js"></script><script src="house-data.js"></script><script src="gazetteer-data.js?v=6"></script><script src="locale-data.js?v=12"></script><script src="costumes.js?v=16"></script><script src="locale.js?v=15"></script><script src="locale-art.js?v=12"></script><script src="gazetteer.js?v=12"></script><script src="app.js?v=20261231-2"></script><script src="realm-music.js?v=14"></script></body></html>

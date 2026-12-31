@@ -273,3 +273,35 @@ footer{background:linear-gradient(180deg,#2c0913b0,#24060fef);border-top:1px sol
 @keyframes heraldic-ripple{0%,14%{transform:scale(.3);opacity:0}31%{opacity:.7}82%,100%{transform:scale(1.7);opacity:0}}
 @keyframes heraldic-bubble{0%{transform:translate(0,15px) scale(.4);opacity:0}28%{opacity:.86}80%{opacity:.5}100%{transform:translate(var(--drift),-68px) scale(1.25);opacity:0}}
 @media(prefers-reduced-motion:reduce){.house-fx{display:none}}
+
+/* 2026-12-31: a travelling perimeter of light, not a static pulse.
+   A deliberate, independently switchable site effect. */
+.edge-fx-card{
+ position:relative;
+ isolation:isolate;
+ --edge-color:var(--portrait-edge,var(--house-edge,#edc878));
+ --edge-glow:var(--portrait-glow,var(--house-light,#f1b64d));
+ --edge-bright:var(--house-pale,#fff7df);
+ --edge-duration:var(--fx-time,5.4s);
+}
+.edge-fx-svg{
+ position:absolute;inset:0;width:100%;height:100%;
+ z-index:8;pointer-events:none;display:block;overflow:hidden;
+}
+.edge-fx-stroke{
+ x:1.5px;y:1.5px;width:calc(100% - 3px);height:calc(100% - 3px);
+ vector-effect:non-scaling-stroke;fill:none;
+ stroke-dashoffset:0;
+ animation:realmEdgeOrbit var(--edge-duration) linear var(--edge-delay,0s) infinite!important;
+ animation-play-state:paused!important;
+}
+.edge-fx-active .edge-fx-stroke{animation-play-state:running!important}
+.edge-tail{stroke:var(--edge-color);stroke-width:3.2;opacity:.95;filter:drop-shadow(0 0 3px var(--edge-glow))}
+.edge-core{stroke:var(--edge-bright);stroke-width:2.5;filter:drop-shadow(0 0 4px var(--edge-glow));}
+.edge-glints{stroke:var(--edge-bright);stroke-width:2.5;opacity:.9;filter:drop-shadow(0 0 3px var(--edge-glow));}
+@keyframes realmEdgeOrbit{from{stroke-dashoffset:0}to{stroke-dashoffset:-100}}
+.edge-effects-off .edge-fx-svg{display:none}
+.edge-effects-off .edge-fx-stroke{animation-play-state:paused!important}
+.edge-fx-controls{display:flex;justify-content:flex-end;margin:10px 0 12px}
+.edge-fx-toggle{padding:7px 12px;font-size:.78rem;min-height:32px;line-height:1.3;cursor:pointer}
+@media(max-width:600px){.edge-fx-controls{margin:8px 0}.edge-fx-toggle{font-size:.75rem}}

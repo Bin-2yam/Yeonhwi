@@ -165,3 +165,93 @@ window.realmArt=(asset,alt='',options={})=>{
  return '<span class="localized-art'+cls+'" data-art="'+e(asset)+'" style="--art-native:'+sizes[asset][0]+'px">'+original+layers+'</span>';
 };
 })();
+
+/* 2027-01-02: celestial national atlas and 34-place royal capital.
+   Compatible with the 2026-12-31 site and the optional royal-atlas archive update. */
+(()=>{
+'use strict';
+const E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=s=>window.realmT?window.realmT(s):s;
+const tr=(ko,en,ja)=>window.realmLanguage==='en'?en:window.realmLanguage==='ja'?ja:ko;
+const mapTitle=(palace)=>palace?tr('천월경 왕도전도','Cheonwol Royal Capital Map','天月京 王都全図'):tr('연휘국 팔주삼경전도','Yeonhwi · Eight Provinces & Three Capitals','燕輝国 八州三京全図');
+const coords=[[39.3172,34.1801],[17.4559,17.7829],[33.1498,20.9007],[10.2974,33.8337],[24.5595,34.873],[11.8392,59.2379],[17.5661,27.3672],[14.0419,40.6467],[6.0022,45.0346],[41.8502,44.4573],[18.337,44.5727],[37.0595,28.291],[40.9692,27.0208],[35.3524,45.3811],[30.4515,30.6005],[14.152,46.4203],[24.5044,50],[35.0771,60.8545],[58.1498,54.5035],[65.5286,43.3025],[7.9846,76.7898],[21.2004,77.1363],[35.0771,77.0208],[49.6696,76.7898],[62.3348,76.9053],[74.4493,76.7898],[51.707,30.254],[60.3524,26.4434],[63.2159,36.836],[67.6211,53.6952],[54.0749,48.8453],[49.6696,62.8176],[53.8546,40.5312],[86.5088,32.2171]];
+const nat=[
+ [39,20.5,'백린경','Baekrin','ペクリン京','삼경','Capital','三京',1],
+ [29,26,'설령주','Seollyeong','ソルリョン州','빙원성','Bingwon','ピンウォン城',0],
+ [59,29,'운하주','Unha','ウンハ州','운석성','Unseok','ウンソク城',0],
+ [25,38,'담원주','Damwon','タムウォン州','담계성','Damgye','タムゲ城',0],
+ [50,43,'천월경','Cheonwol','チョヌォル京','왕도 · 삼경','Royal capital','王都・三京',1],
+ [78,43,'청벽주','Cheongbyeok','チョンビョク州','벽림성','Byeokrim','ピョンニム城',0],
+ [53,54,'연평주','Yeonpyeong','ヨンピョン州','연수성','Yeonsu','ヨンス城',0],
+ [23,55,'금수주','Geumsu','クムス州','금악성','Geumak','クマク城',0],
+ [82,61,'해란주','Haeran','ヘラン州','란진성','Ranjin','ランジン城',0],
+ [53,69.5,'월포주','Wolpo','ウォルポ州','월진성','Woljin','ウォルジン城',0],
+ [61,81,'해명경','Haemyeong','ヘミョン京','삼경','Capital','三京',1]
+];
+const isMap=a=>a==='national-map.png'||a==='palace-expanded.png';
+const name=i=>T(window.gazetteer.places[i][0]);
+const category=i=>window.gazetteer.places[i][2];
+function mapArt(asset,alt='',o={}){
+ const palace=asset==='palace-expanded.png';
+ const labels=palace?coords.map(([x,y],i)=>{
+   const p=window.gazetteer.places[i], major=[4,16,33].includes(i), selected=o.selected===i;
+   const tag=o.interactive?'a':'span', href=o.interactive?' href="#archive/places/'+i+'"':'';
+   return '<'+tag+href+' class="new-map-label royal-map-label'+(major?' major':'')+(selected?' selected':'')+'" data-map-category="'+E(p[2])+'" style="--x:'+x+'%;--y:'+y+'%" title="'+E(name(i)+' · '+T(p[1]))+'"'+(o.interactive?' aria-label="'+E(name(i)+' · '+T(p[1]))+'"':'')+'>'+E(name(i))+'</'+tag+'>';
+ }).join(''):nat.map(([x,y,ko,en,ja,k2,e2,j2,capital])=>'<span class="new-map-label national-map-label'+(capital?' capital':'')+'" style="--x:'+x+'%;--y:'+y+'%"><b>'+(capital?'✦ ':'')+E(tr(ko,en,ja))+'</b><small>'+E(tr(k2,e2,j2))+'</small></span>').join('');
+ return '<span class="localized-art new-map-art '+(palace?'royal-capital-art':'celestial-national-art')+'" data-art="'+E(asset)+'" style="--art-native:'+(palace?1816:1086)+'px"><img class="art-original" src="assets/'+E(asset)+'?v=20270102-celestial" alt="'+E(mapTitle(palace))+'" '+(o.eager?'':'loading="lazy"')+'>'+labels+'</span>';
+}
+const style=document.createElement('style');style.id='yeonhwi-new-maps-style';style.textContent=`
+.new-map-art{position:relative;display:block;width:100%;container-type:inline-size;background:#081321;box-sizing:border-box}
+.new-map-art>.art-original{display:block;width:100%;height:auto!important;aspect-ratio:auto!important;max-height:none!important;object-fit:contain!important}
+.new-map-label{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);white-space:nowrap;color:#f8e9c1;background:#081321cf;border:1px solid #bd9b5f80;border-radius:2px;box-shadow:0 1px 4px #0007;text-shadow:0 1px 2px #000;line-height:1.15;text-decoration:none!important;z-index:2;font-family:"Nanum Myeongjo","Noto Serif KR","Batang",serif;font-weight:700}
+.royal-map-label{padding:.22cqw .47cqw;font-size:1.1cqw;letter-spacing:.02em}
+.royal-map-label.major{font-size:1.3cqw;background:#352719df;border-color:#e2c37a;padding:.28cqw .6cqw}
+.royal-map-label.selected,.royal-map-label:hover,.royal-map-label:focus-visible{background:#584729;border-color:#ffe8a0;outline:1px solid #ffe8a0;color:#fff5d6;z-index:5}
+.new-map-art .national-map-label{display:flex!important;flex-direction:column;align-items:center;padding:.25cqw .65cqw}
+.new-map-art .national-map-label[hidden]{display:none!important}
+.new-map-art .national-map-label>b,.new-map-art .national-map-label>small{display:block!important}
+.national-map-label b{font-size:2.25cqw;letter-spacing:.08em;font-weight:750}
+.national-map-label small{font-size:1.17cqw;line-height:1.2;color:#dbc797;font-weight:400}
+.national-map-label.capital{background:#1b1b24df;border-color:#e2c37a;box-shadow:0 0 6px #d2ad4c44}
+.national-map-label.capital b{font-size:2.42cqw}.national-map-label.capital small{font-size:1.1cqw}
+html[lang=en] .royal-map-label{font-size:.91cqw}html[lang=en] .royal-map-label.major{font-size:1.09cqw}
+html[lang=en] .national-map-label b{font-size:1.85cqw}html[lang=en] .national-map-label small{font-size:1.04cqw}
+.map-tools{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.map-tools button{border:1px solid #9c8257;background:#14232c;border-radius:3px;color:#f0d8a7;padding:7px 10px;font:inherit;font-size:.82rem;cursor:pointer}
+.map-tools button[aria-pressed=true]{background:#55472b;border-color:#e1c37e}
+.new-royal-map .gaz-map{overflow:auto;max-width:100%;background:#061019}
+.new-royal-map .gaz-map.zoomed .new-map-art{width:1816px;max-width:none}
+.new-royal-map .gaz-map.hide-names .new-map-label,.new-map-label[hidden],.new-royal-map .gaz-map-list>a[hidden]{display:none!important}
+.new-royal-map .gaz-map-list>a{padding:6px 10px;border:1px solid #715d37;border-radius:2px;background:#17242c}
+#viewimage.native-size>.royal-capital-art{width:max(1816px,min(90vw,1080px));max-width:none}
+@media(max-width:700px){.new-royal-map .gaz-map .new-map-art{width:1150px;max-width:none}.new-royal-map .gaz-map.zoomed .new-map-art{width:1816px}.royal-map-label{font-size:1.25cqw}.national-map-label b{font-size:2.65cqw}.national-map-label small{font-size:1.4cqw}}
+`;document.head.append(style);
+const attrs=(i,selected)=>' class="'+(i===selected?'selected':'')+'" data-map-category="'+E(category(i))+'"';
+function gazNewMap(focus){
+ const f=Number(focus),selected=focus!==undefined&&focus!==''&&Number.isInteger(f)&&f>=0&&f<coords.length?f:-1;
+ const categories=[...new Set(window.gazetteer.places.map(p=>p[2]))];
+ return '<section class="new-royal-map"><div class="gaz-back"><a href="#archive/places">← '+E(T('궁궐 및 관청 백과사전'))+'</a></div><h2>'+E(mapTitle(true))+'</h2><p class="page-intro">'+E(tr('지도에서 장소를 선택하거나 기관 분류로 찾아보세요.','Select a place on the map, or filter by institution.','地図上の場所を選ぶか、機関別に絞り込めます。'))+'</p><div class="map-tools" role="group" aria-label="'+E(tr('지도 표시','Map display','地図表示'))+'"><button type="button" data-map-names aria-pressed="false">'+E(tr('지명 숨기기','Hide labels','地名を隠す'))+'</button><button type="button" data-map-zoom aria-pressed="false">'+E(tr('확대','Zoom in','拡大'))+'</button></div><div class="map-tools" role="group" aria-label="'+E(tr('기관 분류','Institution categories','機関分類'))+'">'+['전체',...categories].map(c=>'<button type="button" data-map-filter="'+E(c)+'" aria-pressed="'+(c==='전체')+'">'+E(T(c))+'</button>').join('')+'</div><div class="gaz-map">'+mapArt('palace-expanded.png','',{interactive:true,selected})+'</div>'+(selected>=0?'<p class="gaz-selected">'+E(tr('선택한 장소','Selected place','選択した場所'))+': <a href="#archive/places/'+selected+'">'+E(name(selected))+'</a></p>':'')+'<div class="gaz-map-list">'+coords.map((_,i)=>'<a href="#archive/places/'+i+'"'+attrs(i,selected)+' title="'+E(T(window.gazetteer.places[i][1]))+'">'+E(name(i))+'</a>').join('')+'</div></section>';
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-map-names],[data-map-zoom],[data-map-filter]');if(!b)return;
+ const host=b.closest('.new-royal-map');if(!host)return;const map=host.querySelector('.gaz-map');
+ if(b.hasAttribute('data-map-names')){const on=map.classList.toggle('hide-names');b.setAttribute('aria-pressed',String(on));b.textContent=on?tr('지명 보기','Show labels','地名を表示'):tr('지명 숨기기','Hide labels','地名を隠す');}
+ else if(b.hasAttribute('data-map-zoom')){const on=map.classList.toggle('zoomed');b.setAttribute('aria-pressed',String(on));b.textContent=on?tr('축소','Zoom out','縮小'):tr('확대','Zoom in','拡大');}
+ else{const cat=b.dataset.mapFilter;host.querySelectorAll('[data-map-filter]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));host.querySelectorAll('[data-map-category]').forEach(n=>n.hidden=cat!=='전체'&&n.dataset.mapCategory!==cat);}
+});
+function wrapArt(previous){return (asset,alt='',o={})=>isMap(asset)?mapArt(asset,alt,o):previous(asset,alt,o);}
+let wrapped=wrapArt(window.realmArt);window.realmArt=wrapped;
+function updateThumbs(){
+ document.querySelectorAll('img[src="assets/royal-atlas/national.webp"],img[src="assets/national-map.png"]').forEach(i=>i.src='assets/national-map.png?v=20270102-celestial');
+ document.querySelectorAll('button[data-image="palace-expanded.png"]').forEach(b=>{b.dataset.title=mapTitle(true);const c=b.querySelector('.plate-caption');if(c)c.textContent=mapTitle(true)+'　'+tr('↗ 크게 보기','↗ Enlarge','↗ 拡大');});
+}
+function install(){
+ // The optional earlier atlas script registers after this file, so wrap its final renderer once as well.
+ if(window.realmArt!==wrapped){wrapped=wrapArt(window.realmArt);window.realmArt=wrapped;}
+ if(typeof window.gazMap==='function')window.gazMap=gazNewMap;
+ if(typeof window.gazDetail==='function'){const detail=window.gazDetail;window.gazDetail=i=>{const h=detail(i);return i>=26?h.replace('</p></div></div>','</p></div><a class="secondary" href="#archive/places/map/'+i+'">'+E(tr('지도에서 위치 보기','View on map','地図で位置を確認'))+'</a></div>'):h;};}
+ if(/^#archive(?:$|\/map|\/places\/)/.test(location.hash)&&typeof window.render==='function')window.render(false);
+ updateThumbs();
+ window.addEventListener('hashchange',()=>{updateThumbs();});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',install,{once:true});else install();
+})();

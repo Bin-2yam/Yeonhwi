@@ -191,57 +191,73 @@ const nat=[
 const isMap=a=>a==='national-map.png'||a==='palace-expanded.png';
 const name=i=>T(window.gazetteer.places[i][0]);
 const category=i=>window.gazetteer.places[i][2];
+// SVG labels use the same intrinsic pixel coordinate system as the artwork.
+const roman=['Yeonhwawon','Cheongyeondang','Hwayeongjeon','Yeongyeongnu','Jeongmyeongjeon','Unseogung','Boinwon','Eochandang','Yanghwawon','Geumuiwon','Seungmyeongwon','Gyeongmungak','Munhanwon','Sarokgwan','Uijeongcheong','Howibu','Gwangyeonmun','Chongjeonggak','Cheonguiwon','Sunghakgwan','Seongwanbu','Minjaebu','Yegyobu','Gunjeongbu','Hyeongnyulbu','Yeongseonbu','Myeongnyulwon','Cheonmungak','Jeonbowon','Gyoyeogwon','Jinhyulwon','Gungiwon','Jangseogak','Cheonwol Academy'];
+const mapVersion='20270102-map-v2';
+const fontFamily='"Nanum Myeongjo","Noto Serif KR","Batang",Georgia,serif';
+const canvas=document.createElement('canvas').getContext('2d');
+const measured=(s,size)=>{canvas.font='700 '+size+'px '+fontFamily;return canvas.measureText(s).width;};
+const rf=(n)=>Math.round(n*100)/100;
+const royalShort=i=>window.realmLanguage==='en'?roman[i]:name(i);
 function mapArt(asset,alt='',o={}){
- const palace=asset==='palace-expanded.png';
+ const palace=asset==='palace-expanded.png', W=palace?1816:1086,H=palace?866:1448;
  const labels=palace?coords.map(([x,y],i)=>{
-   const p=window.gazetteer.places[i], major=[4,16,33].includes(i), selected=o.selected===i;
-   const tag=o.interactive?'a':'span', href=o.interactive?' href="#archive/places/'+i+'"':'';
-   return '<'+tag+href+' class="new-map-label royal-map-label'+(major?' major':'')+(selected?' selected':'')+'" data-map-category="'+E(p[2])+'" style="--x:'+x+'%;--y:'+y+'%" title="'+E(name(i)+' · '+T(p[1]))+'"'+(o.interactive?' aria-label="'+E(name(i)+' · '+T(p[1]))+'"':'')+'>'+E(name(i))+'</'+tag+'>';
- }).join(''):nat.map(([x,y,ko,en,ja,k2,e2,j2,capital])=>'<span class="new-map-label national-map-label'+(capital?' capital':'')+'" style="--x:'+x+'%;--y:'+y+'%"><b>'+(capital?'✦ ':'')+E(tr(ko,en,ja))+'</b><small>'+E(tr(k2,e2,j2))+'</small></span>').join('');
- return '<span class="localized-art new-map-art '+(palace?'royal-capital-art':'celestial-national-art')+'" data-art="'+E(asset)+'" style="--art-native:'+(palace?1816:1086)+'px"><img class="art-original" src="assets/'+E(asset)+'?v=20270102-celestial" alt="'+E(mapTitle(palace))+'" '+(o.eager?'':'loading="lazy"')+'>'+labels+'</span>';
+   const p=window.gazetteer.places[i],major=[4,16,33].includes(i),selected=o.selected===i;
+   const label=royalShort(i),size=window.realmLanguage==='en'?(major?19:([11,14].includes(i)?15:16)):(major?24:20);
+   const dy=({11:9,12:-16,15:18})[i]||0;
+   const rw=measured(label,size)+18,rh=size+12;
+   const tag=o.interactive?'a':'g', href=o.interactive?' href="#archive/places/'+i+'" xlink:href="#archive/places/'+i+'" tabindex="0" aria-label="'+E(name(i)+' · '+T(p[1]))+'"':'';
+   return '<'+tag+href+' class="new-map-label royal-map-label'+(major?' major':'')+(selected?' selected':'')+'" data-map-category="'+E(p[2])+'" data-place="'+i+'" transform="translate('+rf(W*x/100)+' '+rf(H*y/100+dy)+')"><title>'+E(name(i)+' · '+T(p[1]))+'</title><rect x="'+rf(-rw/2)+'" y="'+rf(-rh/2)+'" width="'+rf(rw)+'" height="'+rh+'" rx="3"/><text x="0" y="'+rf(size*.34)+'" text-anchor="middle" font-size="'+size+'">'+E(label)+'</text></'+tag+'>';
+ }).join(''):nat.map(([x,y,ko,en,ja,k2,e2,j2,capital])=>{
+   const title=(capital?'✦ ':'')+tr(ko,en,ja),sub=tr(k2,e2,j2);
+   const size=window.realmLanguage==='en'?21:(capital?26:24),small=13;
+   const rw=Math.max(measured(title,size),measured(sub,small))+18,rh=size+small+15;
+   return '<g class="new-map-label national-map-label'+(capital?' capital':'')+'" transform="translate('+rf(W*x/100)+' '+rf(H*y/100)+')"><rect x="'+rf(-rw/2)+'" y="'+rf(-rh/2)+'" width="'+rf(rw)+'" height="'+rh+'" rx="3"/><text text-anchor="middle" font-size="'+size+'" y="-3">'+E(title)+'</text><text class="map-subtitle" text-anchor="middle" font-size="'+small+'" y="'+rf(small+2)+'">'+E(sub)+'</text></g>';
+ }).join('');
+ return '<span class="localized-art new-map-art '+(palace?'royal-capital-art':'celestial-national-art')+'" data-art="'+E(asset)+'" style="--art-native:'+W+'px;--map-ratio:'+W+'/'+H+'"><img class="art-original" width="'+W+'" height="'+H+'" src="assets/'+E(asset)+'?v='+mapVersion+'" alt="'+E(mapTitle(palace))+'" '+(o.eager?'':'loading="lazy"')+'><svg class="map-label-plane" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" '+(o.interactive?'role="group" aria-label="'+E(mapTitle(palace))+'"':'aria-hidden="true"')+'>'+labels+'</svg></span>';
 }
 const style=document.createElement('style');style.id='yeonhwi-new-maps-style';style.textContent=`
-.new-map-art{position:relative;display:block;width:100%;container-type:inline-size;background:#081321;box-sizing:border-box}
-.new-map-art>.art-original{display:block;width:100%;height:auto!important;aspect-ratio:auto!important;max-height:none!important;object-fit:contain!important}
-.new-map-label{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);white-space:nowrap;color:#f8e9c1;background:#081321cf;border:1px solid #bd9b5f80;border-radius:2px;box-shadow:0 1px 4px #0007;text-shadow:0 1px 2px #000;line-height:1.15;text-decoration:none!important;z-index:2;font-family:"Nanum Myeongjo","Noto Serif KR","Batang",serif;font-weight:700}
-.royal-map-label{padding:.22cqw .47cqw;font-size:1.1cqw;letter-spacing:.02em}
-.royal-map-label.major{font-size:1.3cqw;background:#352719df;border-color:#e2c37a;padding:.28cqw .6cqw}
-.royal-map-label.selected,.royal-map-label:hover,.royal-map-label:focus-visible{background:#584729;border-color:#ffe8a0;outline:1px solid #ffe8a0;color:#fff5d6;z-index:5}
-.new-map-art .national-map-label{display:flex!important;flex-direction:column;align-items:center;padding:.25cqw .65cqw}
-.new-map-art .national-map-label[hidden]{display:none!important}
-.new-map-art .national-map-label>b,.new-map-art .national-map-label>small{display:block!important}
-.national-map-label b{font-size:2.25cqw;letter-spacing:.08em;font-weight:750}
-.national-map-label small{font-size:1.17cqw;line-height:1.2;color:#dbc797;font-weight:400}
-.national-map-label.capital{background:#1b1b24df;border-color:#e2c37a;box-shadow:0 0 6px #d2ad4c44}
-.national-map-label.capital b{font-size:2.42cqw}.national-map-label.capital small{font-size:1.1cqw}
-html[lang=en] .royal-map-label{font-size:.91cqw}html[lang=en] .royal-map-label.major{font-size:1.09cqw}
-html[lang=en] .national-map-label b{font-size:1.85cqw}html[lang=en] .national-map-label small{font-size:1.04cqw}
-.map-tools{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.map-tools button{border:1px solid #9c8257;background:#14232c;border-radius:3px;color:#f0d8a7;padding:7px 10px;font:inherit;font-size:.82rem;cursor:pointer}
+/* One fixed-ratio coordinate plane, even inside the gallery button or zoom dialog. */
+.localized-art.new-map-art{position:relative;display:block;width:100%;max-width:100%;aspect-ratio:var(--map-ratio);overflow:hidden;background:#081321;box-sizing:border-box;padding:0!important;margin:0;text-size-adjust:none;-webkit-text-size-adjust:none;container-type:normal}
+.localized-art.new-map-art>.art-original{display:block;position:absolute;inset:0;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;padding:0!important;margin:0!important}
+.localized-art.new-map-art>.map-label-plane{display:block;position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;pointer-events:none;overflow:hidden;color:#f8e9c1}
+.map-label-plane .new-map-label{font-family:"Nanum Myeongjo","Noto Serif KR","Batang",Georgia,serif;font-weight:700;text-decoration:none;pointer-events:none}
+.map-label-plane .new-map-label rect{fill:#081321;fill-opacity:.85;stroke:#bd9b5f;stroke-opacity:.7;stroke-width:1.4}
+.map-label-plane .new-map-label text{fill:#f8e9c1;stroke:none}
+.map-label-plane .map-subtitle{fill:#dbc797!important;font-weight:400}
+.map-label-plane .major rect,.map-label-plane .capital rect{fill:#352719;stroke:#e2c37a;stroke-opacity:1}
+.map-label-plane a.new-map-label{cursor:pointer;pointer-events:all}
+.map-label-plane a.new-map-label:hover rect,.map-label-plane a.new-map-label:focus-visible rect,.map-label-plane a.new-map-label.selected rect{fill:#584729;stroke:#ffe8a0;stroke-width:2.4;stroke-opacity:1}
+.new-map-label[hidden],.new-royal-map .gaz-map.hide-names .map-label-plane,.new-royal-map .gaz-map-list>a[hidden]{display:none!important}
+.new-royal-map{min-width:0;max-width:100%}
+.map-tools{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}.map-tools button{border:1px solid #9c8257;background:#14232c;border-radius:3px;color:#f0d8a7;padding:8px 12px;min-height:40px;font:inherit;font-size:.82rem;cursor:pointer}
 .map-tools button[aria-pressed=true]{background:#55472b;border-color:#e1c37e}
-.new-royal-map .gaz-map{overflow:auto;max-width:100%;background:#061019}
-.new-royal-map .gaz-map.zoomed .new-map-art{width:1816px;max-width:none}
-.new-royal-map .gaz-map.hide-names .new-map-label,.new-map-label[hidden],.new-royal-map .gaz-map-list>a[hidden]{display:none!important}
-.new-royal-map .gaz-map-list>a{padding:6px 10px;border:1px solid #715d37;border-radius:2px;background:#17242c}
-#viewimage.native-size>.royal-capital-art{width:max(1816px,min(90vw,1080px));max-width:none}
-@media(max-width:700px){.new-royal-map .gaz-map .new-map-art{width:1150px;max-width:none}.new-royal-map .gaz-map.zoomed .new-map-art{width:1816px}.royal-map-label{font-size:1.25cqw}.national-map-label b{font-size:2.65cqw}.national-map-label small{font-size:1.4cqw}}
+.new-royal-map .gaz-map{width:100%;max-width:100%;min-width:0;overflow:auto;overscroll-behavior-x:contain;touch-action:pan-x pan-y;background:#061019;scrollbar-color:#a88d60 #14232c}
+.new-royal-map .gaz-map>.new-map-art{width:100%;max-width:100%;min-width:0}
+.new-royal-map .gaz-map.zoomed>.new-map-art{width:1816px;max-width:none}
+.new-royal-map .gaz-map-list>a{padding:8px 10px;min-height:40px;border:1px solid #715d37;border-radius:2px;background:#17242c}
+.map-mobile-tip{display:none;color:#ccb98f;font-size:.82rem;margin:7px 0 12px}
+#viewimage>.new-map-art{width:min(90vw,1080px);max-width:100%;flex:none}
+#viewimage.native-size>.new-map-art{width:var(--art-native);max-width:none;flex:none}
+@media(max-width:700px){.map-mobile-tip{display:block}.new-royal-map .gaz-map.zoomed>.new-map-art{width:1816px}.map-tools button{min-height:44px}}
 `;document.head.append(style);
 const attrs=(i,selected)=>' class="'+(i===selected?'selected':'')+'" data-map-category="'+E(category(i))+'"';
 function gazNewMap(focus){
  const f=Number(focus),selected=focus!==undefined&&focus!==''&&Number.isInteger(f)&&f>=0&&f<coords.length?f:-1;
  const categories=[...new Set(window.gazetteer.places.map(p=>p[2]))];
- return '<section class="new-royal-map"><div class="gaz-back"><a href="#archive/places">← '+E(T('궁궐 및 관청 백과사전'))+'</a></div><h2>'+E(mapTitle(true))+'</h2><p class="page-intro">'+E(tr('지도에서 장소를 선택하거나 기관 분류로 찾아보세요.','Select a place on the map, or filter by institution.','地図上の場所を選ぶか、機関別に絞り込めます。'))+'</p><div class="map-tools" role="group" aria-label="'+E(tr('지도 표시','Map display','地図表示'))+'"><button type="button" data-map-names aria-pressed="false">'+E(tr('지명 숨기기','Hide labels','地名を隠す'))+'</button><button type="button" data-map-zoom aria-pressed="false">'+E(tr('확대','Zoom in','拡大'))+'</button></div><div class="map-tools" role="group" aria-label="'+E(tr('기관 분류','Institution categories','機関分類'))+'">'+['전체',...categories].map(c=>'<button type="button" data-map-filter="'+E(c)+'" aria-pressed="'+(c==='전체')+'">'+E(T(c))+'</button>').join('')+'</div><div class="gaz-map">'+mapArt('palace-expanded.png','',{interactive:true,selected})+'</div>'+(selected>=0?'<p class="gaz-selected">'+E(tr('선택한 장소','Selected place','選択した場所'))+': <a href="#archive/places/'+selected+'">'+E(name(selected))+'</a></p>':'')+'<div class="gaz-map-list">'+coords.map((_,i)=>'<a href="#archive/places/'+i+'"'+attrs(i,selected)+' title="'+E(T(window.gazetteer.places[i][1]))+'">'+E(name(i))+'</a>').join('')+'</div></section>';
+ return '<section class="new-royal-map"><div class="gaz-back"><a href="#archive/places">← '+E(T('궁궐 및 관청 백과사전'))+'</a></div><h2>'+E(mapTitle(true))+'</h2><p class="page-intro">'+E(tr('지도에서 장소를 선택하거나 기관 분류로 찾아보세요.','Select a place on the map, or filter by institution.','地図上の場所を選ぶか、機関別に絞り込めます。'))+'</p><div class="map-tools" role="group" aria-label="'+E(tr('지도 표시','Map display','地図表示'))+'"><button type="button" data-map-names aria-pressed="false">'+E(tr('지명 숨기기','Hide labels','地名を隠す'))+'</button><button type="button" data-map-zoom aria-pressed="false">'+E(tr('확대','Zoom in','拡大'))+'</button></div><div class="map-tools" role="group" aria-label="'+E(tr('기관 분류','Institution categories','機関分類'))+'">'+['전체',...categories].map(c=>'<button type="button" data-map-filter="'+E(c)+'" aria-pressed="'+(c==='전체')+'">'+E(T(c))+'</button>').join('')+'</div><p class="map-mobile-tip">'+E(tr('전체 지도를 먼저 확인하고, 확대 후 좌우로 밀어 관청을 선택할 수 있습니다.','View the whole map, then zoom and swipe sideways to select a place.','全体図を確認後、拡大して左右にスワイプできます。'))+'</p><div class="gaz-map">'+mapArt('palace-expanded.png','',{interactive:true,selected})+'</div>'+(selected>=0?'<p class="gaz-selected">'+E(tr('선택한 장소','Selected place','選択した場所'))+': <a href="#archive/places/'+selected+'">'+E(name(selected))+'</a></p>':'')+'<div class="gaz-map-list">'+coords.map((_,i)=>'<a href="#archive/places/'+i+'"'+attrs(i,selected)+' title="'+E(T(window.gazetteer.places[i][1]))+'">'+E(name(i))+'</a>').join('')+'</div></section>';
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-map-names],[data-map-zoom],[data-map-filter]');if(!b)return;
  const host=b.closest('.new-royal-map');if(!host)return;const map=host.querySelector('.gaz-map');
  if(b.hasAttribute('data-map-names')){const on=map.classList.toggle('hide-names');b.setAttribute('aria-pressed',String(on));b.textContent=on?tr('지명 보기','Show labels','地名を表示'):tr('지명 숨기기','Hide labels','地名を隠す');}
- else if(b.hasAttribute('data-map-zoom')){const on=map.classList.toggle('zoomed');b.setAttribute('aria-pressed',String(on));b.textContent=on?tr('축소','Zoom out','縮小'):tr('확대','Zoom in','拡大');}
- else{const cat=b.dataset.mapFilter;host.querySelectorAll('[data-map-filter]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));host.querySelectorAll('[data-map-category]').forEach(n=>n.hidden=cat!=='전체'&&n.dataset.mapCategory!==cat);}
+ else if(b.hasAttribute('data-map-zoom')){const on=map.classList.toggle('zoomed');if(on){map.scrollLeft=Math.max(0,(map.scrollWidth-map.clientWidth)/2);}else{map.scrollLeft=0;map.scrollTop=0;}b.setAttribute('aria-pressed',String(on));b.textContent=on?tr('축소','Zoom out','縮小'):tr('확대','Zoom in','拡大');}
+ else{const cat=b.dataset.mapFilter;host.querySelectorAll('[data-map-filter]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));host.querySelectorAll('[data-map-category]').forEach(n=>n.toggleAttribute('hidden',cat!=='전체'&&n.dataset.mapCategory!==cat));}
 });
 function wrapArt(previous){return (asset,alt='',o={})=>isMap(asset)?mapArt(asset,alt,o):previous(asset,alt,o);}
 let wrapped=wrapArt(window.realmArt);window.realmArt=wrapped;
 function updateThumbs(){
- document.querySelectorAll('img[src="assets/royal-atlas/national.webp"],img[src="assets/national-map.png"]').forEach(i=>i.src='assets/national-map.png?v=20270102-celestial');
+ document.querySelectorAll('img[src="assets/royal-atlas/national.webp"],img[src="assets/national-map.png"]').forEach(i=>i.src='assets/national-map.png?v='+mapVersion);
  document.querySelectorAll('button[data-image="palace-expanded.png"]').forEach(b=>{b.dataset.title=mapTitle(true);const c=b.querySelector('.plate-caption');if(c)c.textContent=mapTitle(true)+'　'+tr('↗ 크게 보기','↗ Enlarge','↗ 拡大');});
 }
 function install(){

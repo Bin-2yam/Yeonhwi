@@ -4,11 +4,8 @@ const gazCategories=['전체',...new Set(G.places.map(p=>p[2]))];
 let gazFilter='전체',gazSearch='';
 const gazURL='archive/places';
 function gazArt(i,extra=''){
- const p=G.places[i],r=G.records[i], label=esc(p[0]+' · '+G.scenes[i]);
- if(window.atlasAgencyIds.includes(i)&&extra!=='original')return '<div class="gaz-art '+extra+'"><img src="assets/royal-atlas/agency-'+i+'-0.webp" loading="lazy" alt="'+label+'"></div>';
- if(i<20)return '<div class="gaz-art '+extra+'" role="img" aria-label="'+label+'" style="background-image:url(assets/palace-art-'+Math.floor(i/4)+'.webp);background-size:200% 200%;background-position:'+((i%2)*100)+'% '+(Math.floor(i%4/2)*100)+'%"></div>';
- if(i<33){const n=i-20,single=n===12,sheet=single?3:Math.floor(n/4),size=single?'cover':'200% 200%',pos=single?'center':(n%2)*100+'% '+Math.floor(n%4/2)*100+'%';return '<div class="gaz-art '+extra+'" role="img" aria-label="'+label+'" style="background-image:url(assets/government-art-'+sheet+'.webp);background-size:'+size+';background-position:'+pos+'"></div>';}
- return '<div class="gaz-art '+extra+'" role="img" aria-label="'+label+'" style="background-image:url(assets/academy-scenes.png);background-size:200% 200%;background-position:100% 100%"></div>';
+ const p=G.places[i],label=esc(p[0]+' · '+window.realmT('건축 화보'));
+ return '<div class="gaz-art dream-thumb '+extra+'"><img src="assets/'+window.dreamAtlasCover(i)+'" loading="lazy" decoding="async" width="768" height="512" alt="'+label+'"></div>';
 }
 function gazCards(){
  const q=gazSearch.trim().toLocaleLowerCase();

@@ -188,6 +188,7 @@ const nat=[
  [53,69.5,'월포주','Wolpo','ウォルポ州','월진성','Woljin','ウォルジン城',0],
  [61,81,'해명경','Haemyeong','ヘミョン京','삼경','Capital','三京',1]
 ];
+const natSlugs=['baekrin','seollyeong','unha','damwon','cheonwol','cheongbyeok','yeonpyeong','geumsu','haeran','wolpo','haemyeong'];
 const isMap=a=>a==='national-map.png'||a==='palace-expanded.png';
 const name=i=>T(window.gazetteer.places[i][0]);
 const category=i=>window.gazetteer.places[i][2];
@@ -208,11 +209,12 @@ function mapArt(asset,alt='',o={}){
    const rw=measured(label,size)+18,rh=size+12;
    const tag=o.interactive?'a':'g', href=o.interactive?' href="#archive/places/'+i+'" xlink:href="#archive/places/'+i+'" tabindex="0" aria-label="'+E(name(i)+' · '+T(p[1]))+'"':'';
    return '<'+tag+href+' class="new-map-label royal-map-label'+(major?' major':'')+(selected?' selected':'')+'" data-map-category="'+E(p[2])+'" data-place="'+i+'" transform="translate('+rf(W*x/100)+' '+rf(H*y/100+dy)+')"><title>'+E(name(i)+' · '+T(p[1]))+'</title><rect x="'+rf(-rw/2)+'" y="'+rf(-rh/2)+'" width="'+rf(rw)+'" height="'+rh+'" rx="3"/><text x="0" y="'+rf(size*.34)+'" text-anchor="middle" font-size="'+size+'">'+E(label)+'</text></'+tag+'>';
- }).join(''):nat.map(([x,y,ko,en,ja,k2,e2,j2,capital])=>{
+ }).join(''):nat.map(([x,y,ko,en,ja,k2,e2,j2,capital],i)=>{
    const title=(capital?'✦ ':'')+tr(ko,en,ja),sub=tr(k2,e2,j2);
    const size=window.realmLanguage==='en'?21:(capital?26:24),small=13;
    const rw=Math.max(measured(title,size),measured(sub,small))+18,rh=size+small+15;
-   return '<g class="new-map-label national-map-label'+(capital?' capital':'')+'" transform="translate('+rf(W*x/100)+' '+rf(H*y/100)+')"><rect x="'+rf(-rw/2)+'" y="'+rf(-rh/2)+'" width="'+rf(rw)+'" height="'+rh+'" rx="3"/><text text-anchor="middle" font-size="'+size+'" y="-3">'+E(title)+'</text><text class="map-subtitle" text-anchor="middle" font-size="'+small+'" y="'+rf(small+2)+'">'+E(sub)+'</text></g>';
+   const slug=natSlugs[i],tag=o.interactive?'a':'g',href=o.interactive?' href="#archive/map/'+slug+'" xlink:href="#archive/map/'+slug+'" tabindex="0" aria-label="'+E(tr(ko,en,ja)+' · '+sub)+'"':'';
+   return '<'+tag+href+' class="new-map-label national-map-label'+(capital?' capital':'')+(o.selected===slug?' selected':'')+'" data-region="'+slug+'" transform="translate('+rf(W*x/100)+' '+rf(H*y/100)+')"><rect x="'+rf(-rw/2)+'" y="'+rf(-rh/2)+'" width="'+rf(rw)+'" height="'+rh+'" rx="3"/><text text-anchor="middle" font-size="'+size+'" y="-3">'+E(title)+'</text><text class="map-subtitle" text-anchor="middle" font-size="'+small+'" y="'+rf(small+2)+'">'+E(sub)+'</text></'+tag+'>';
  }).join('');
  return '<span class="localized-art new-map-art '+(palace?'royal-capital-art':'celestial-national-art')+'" data-art="'+E(asset)+'" style="--art-native:'+W+'px;--map-ratio:'+W+'/'+H+'"><img class="art-original" width="'+W+'" height="'+H+'" src="assets/'+E(asset)+'?v='+mapVersion+'" alt="'+E(mapTitle(palace))+'" '+(o.eager?'':'loading="lazy"')+'><svg class="map-label-plane" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="xMidYMid meet" '+(o.interactive?'role="group" aria-label="'+E(mapTitle(palace))+'"':'aria-hidden="true"')+'>'+labels+'</svg></span>';
 }
@@ -254,6 +256,7 @@ document.addEventListener('click',e=>{
  else if(b.hasAttribute('data-map-zoom')){const on=map.classList.toggle('zoomed');if(on){map.scrollLeft=Math.max(0,(map.scrollWidth-map.clientWidth)/2);}else{map.scrollLeft=0;map.scrollTop=0;}b.setAttribute('aria-pressed',String(on));b.textContent=on?tr('축소','Zoom out','縮小'):tr('확대','Zoom in','拡大');}
  else{const cat=b.dataset.mapFilter;host.querySelectorAll('[data-map-filter]').forEach(n=>n.setAttribute('aria-pressed',String(n===b)));host.querySelectorAll('[data-map-category]').forEach(n=>n.toggleAttribute('hidden',cat!=='전체'&&n.dataset.mapCategory!==cat));}
 });
+document.addEventListener('click',e=>{const link=e.target.closest('#viewer a.new-map-label');if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){const viewer=document.getElementById('viewer');if(viewer?.open)viewer.close();}});
 function wrapArt(previous){return (asset,alt='',o={})=>isMap(asset)?mapArt(asset,alt,o):previous(asset,alt,o);}
 let wrapped=wrapArt(window.realmArt);window.realmArt=wrapped;
 function updateThumbs(){
@@ -264,7 +267,6 @@ function install(){
  // The optional earlier atlas script registers after this file, so wrap its final renderer once as well.
  if(window.realmArt!==wrapped){wrapped=wrapArt(window.realmArt);window.realmArt=wrapped;}
  if(typeof window.gazMap==='function')window.gazMap=gazNewMap;
- if(typeof window.gazDetail==='function'){const detail=window.gazDetail;window.gazDetail=i=>{const h=detail(i);return i>=26?h.replace('</p></div></div>','</p></div><a class="secondary" href="#archive/places/map/'+i+'">'+E(tr('지도에서 위치 보기','View on map','地図で位置を確認'))+'</a></div>'):h;};}
  if(/^#archive(?:$|\/map|\/places\/)/.test(location.hash)&&typeof window.render==='function')window.render(false);
  updateThumbs();
  window.addEventListener('hashchange',()=>{updateThumbs();});

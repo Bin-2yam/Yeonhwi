@@ -150,6 +150,7 @@ function schools(){return '<div class="schools">'+['무학원','문학원','의�
 const rawHouses=window.houseArchive;
 const revisedHouseBadges=new Set([5,8,9,10,11,13,14,15,16,17,18,19]);
 function crestStyle(id){
+ if(id===21)return '--crest:url(assets/house-badges-v2/crest-21-eunryong.webp);--crest-size:100% 100%;--crest-pos:center;--crest-height:100%';
  if(revisedHouseBadges.has(id))return '--crest:url(assets/house-badges-v2/crest-'+String(id).padStart(2,'0')+'.webp);--crest-size:100% 100%;--crest-pos:center;--crest-height:100%';
  if(id===20)return '--crest:url(assets/royal-atlas/heuksan-jin.webp);--crest-size:100% 100%;--crest-pos:center;--crest-height:100%';
  if(id<2)return '--crest:url(assets/crests.webp);--crest-size:200% 100%;--crest-pos:'+(id?'100%':'0%')+' 0%;--crest-height:100%';
@@ -172,7 +173,7 @@ function initHouseEffects(){
  cards.forEach(card=>houseFxObserver.observe(card));
 }
 function houseCard(h,id,minor=false){
- const name=h[0],hanja=h[1],type=minor?'유력 가문':h[2],symbol=minor?h[2]:h[5],desc=minor?h[3]:h[6],power=minor?h[4]:h[9],colors=minor?'':h[4];
+ const name=h[0],hanja=h[1],type=minor?'유력 가문':h[2],symbol=minor?h[2]:h[5],desc=minor?h[3]:h[6],power=minor?h[4]:h[9],colors=minor?(id===21?h[5]:''):h[4];
  const effect=minor?'':houseEffects[id];
  const palette=window.royalHousePalette[id]||[];
  const particles=effect?'<div class="house-fx" aria-hidden="true">'+('<i></i>'.repeat(id===0?8:5))+'</div>':'';
